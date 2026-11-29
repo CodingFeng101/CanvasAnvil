@@ -6,7 +6,7 @@ Thanks for taking the time to improve CanvasAnvil. This project combines multipl
 
 Prerequisites:
 
-- Node.js 20+
+- Node.js 22.19+ (required by the current `undici` dependency)
 - npm 9+ or the npm version bundled with your Node.js installation
 
 Install dependencies:
@@ -31,6 +31,9 @@ Before opening a pull request, run:
 
 ```bash
 npm run check
+npm run lint
+npm test
+npm run build
 ```
 
 ## 🧭 What To Contribute
