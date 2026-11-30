@@ -6,6 +6,6 @@ What does this PR change and why?
 
 ## Checklist
 
-- [ ] I ran `npm run check`
+- [ ] I ran `npm run check`, `npm run lint`, `npm test`, and `npm run build`
 - [ ] I updated docs if needed
 - [ ] I added screenshots/recordings for UI changes (if applicable)
