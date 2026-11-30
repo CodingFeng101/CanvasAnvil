@@ -25,5 +25,5 @@ test("a continued answer keeps the assistant message's id only when the conversa
 
 test("the diagram chat route passes the conversation to its stream", () => {
   const source = readFileSync(new URL("../server/routes/chat.ts", import.meta.url), "utf8");
-  assert.match(source, /createUIMessageStream\(\{[\s\S]{0,400}originalMessages: Array\.isArray\(messages\) \? messages : \[\]/);
+  assert.match(source, /createUIMessageStream\(\{[\s\S]{0,400}originalMessages: Array\.isArray\(messages\) \? messages(?: as unknown as UIMessage\[\])? : \[\]/);
 });
