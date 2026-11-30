@@ -36,11 +36,19 @@ import {
 } from "../telemetry/langfuse"
 
 // Keep the accepted wire formats and their validation local to this route.
-const diagramPartSchema = z.object({ type: z.string() }).catchall(z.unknown())
+const diagramPartSchema = z.object({ type: z.string() }).catchall(z.unknown()).refine(
+    (part) => part.type !== "text" || typeof part.text === "string",
+)
 const diagramMessageSchema = z.object({
     role: z.string().min(1),
-    parts: z.array(diagramPartSchema).optional(),
-    content: z.union([z.string(), z.array(z.union([z.string(), diagramPartSchema]))]).optional(),
+    parts: z.array(diagramPartSchema)
+        .nullable()
+        .transform((parts) => parts ?? undefined)
+        .optional(),
+    content: z.union([z.string(), z.array(z.union([z.string(), diagramPartSchema]))])
+        .nullable()
+        .transform((content) => content ?? undefined)
+        .optional(),
 }).catchall(z.unknown()).refine(
     (message) => message.parts !== undefined || Boolean(message.content),
 )
