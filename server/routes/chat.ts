@@ -6,6 +6,7 @@ import {
     LoadAPIKeyError,
     stepCountIs,
     streamText,
+    type UIMessage,
 } from "ai"
 import { appendFile, readFile } from "fs/promises"
 import path from "path"
@@ -34,6 +35,65 @@ import {
     wrapWithObserve,
 } from "../telemetry/langfuse"
 
+// Keep the accepted wire formats and their validation local to this route.
+const diagramPartSchema = z.object({ type: z.string() }).catchall(z.unknown())
+const diagramMessageSchema = z.object({
+    role: z.string().min(1),
+    parts: z.array(diagramPartSchema).optional(),
+    content: z.union([z.string(), z.array(z.union([z.string(), diagramPartSchema]))]).optional(),
+}).catchall(z.unknown()).refine(
+    (message) => message.parts !== undefined || Boolean(message.content),
+)
+type DiagramMessage = z.infer<typeof diagramMessageSchema>
+type DiagramPart = z.infer<typeof diagramPartSchema>
+
+function stringValue(value: unknown): string {
+    return typeof value === "string" ? value : ""
+}
+
+function imageUrl(value: unknown): string {
+    return value !== null && typeof value === "object" && "url" in value
+        ? stringValue(value.url)
+        : ""
+}
+
+export function normalizeDiagramMessages(messages: DiagramMessage[]) {
+    return messages.map((message) => {
+        if (message.parts) return message
+
+        const content = message.content
+        if (typeof content === "string") {
+            return { ...message, parts: [{ type: "text", text: content }], content: undefined }
+        }
+        if (Array.isArray(content)) {
+            const parts: DiagramPart[] = content.map((item) => {
+                if (typeof item === "string") return { type: "text", text: item }
+                if (item.type === "text") return { type: "text", text: stringValue(item.text) }
+                if (item.type === "image") {
+                    return { type: "image", image: stringValue(item.image) || stringValue(item.url), mimeType: item.mimeType }
+                }
+                if (item.type === "image_url") {
+                    return {
+                        type: "image",
+                        image: imageUrl(item.image_url) || stringValue(item.url),
+                        mimeType: item.mimeType,
+                    }
+                }
+                if (item.type === "file") {
+                    return {
+                        type: "image",
+                        image: stringValue(item.url) || stringValue(item.image),
+                        mimeType: item.mediaType || item.mimeType,
+                    }
+                }
+                return { type: "text", text: String(item) }
+            })
+            return { ...message, parts, content: undefined }
+        }
+        return { ...message, parts: [] }
+    })
+}
+
 /**
  * Streaming chat endpoint for the Diagram workspace.
  *
@@ -61,19 +121,28 @@ async function handleChatRequest(req: Request): Promise<Response> {
     }
 
     const payload = await req.json()
-    const { messages, xml, previousXml, sessionId } = payload || {}
+    const { messages: rawMessages, xml, previousXml, sessionId } = payload || {}
     const uploadedFiles: UploadedFilePayload[] = Array.isArray(payload?.uploadedFiles)
         ? payload.uploadedFiles
         : []
     const bodyAIConfig = payload?.aiConfig || {}
 
     // Validate messages array
-    if (!messages || !Array.isArray(messages)) {
+    if (!Array.isArray(rawMessages)) {
         return Response.json(
             { error: "Messages must be an array" },
             { status: 400 }
         )
     }
+
+    const parsedMessages = z.array(diagramMessageSchema).safeParse(rawMessages)
+    if (!parsedMessages.success) {
+        return Response.json(
+            { error: "Invalid message format" },
+            { status: 400 },
+        )
+    }
+    const messages = parsedMessages.data
 
     // Get user IP for Langfuse tracking
     const forwardedFor = req.headers.get("x-forwarded-for")
@@ -87,8 +156,9 @@ async function handleChatRequest(req: Request): Promise<Response> {
 
     // Extract user input text for Langfuse trace
     const currentMessage = messages[messages.length - 1]
-    const userInputText =
-        currentMessage?.parts?.find((p: any) => p.type === "text")?.text || ""
+    const userInputText = stringValue(
+        currentMessage?.parts?.find((part) => part.type === "text")?.text,
+    )
 
     // Update Langfuse trace with input, session, and user
     setTraceInput({
@@ -189,25 +259,26 @@ async function handleChatRequest(req: Request): Promise<Response> {
         lastMessageText = lastMessage.content
     } else if (Array.isArray(lastMessage.content)) {
         lastMessageText = lastMessage.content
-            .filter((part: any) => part.type === "text" || typeof part === "string")
-            .map((part: any) => (typeof part === "string" ? part : part.text || ""))
+            .filter((part) => typeof part === "string" || part.type === "text")
+            .map((part) => typeof part === "string" ? part : stringValue(part.text))
             .join("")
     } else {
         lastMessageText =
-            lastMessage.parts?.find((part: any) => part.type === "text")?.text || ""
+            stringValue(lastMessage.parts?.find((part) => part.type === "text")?.text)
     }
 
     // Extract file parts (images) from the last message
     // Note: If using standard 'content' array with images, they might need different handling
     // but for now we primarily support our custom 'parts' format for files
     const partsFileParts =
-        lastMessage.parts?.filter((part: any) => part.type === "file") || []
+        lastMessage.parts?.filter((part) => part.type === "file") || []
     const contentImageParts = Array.isArray(lastMessage.content)
         ? lastMessage.content.filter(
-              (part: any) =>
-                  part?.type === "image_url" ||
-                  part?.type === "image" ||
-                  part?.type === "file",
+              (part): part is DiagramPart =>
+                  typeof part !== "string" &&
+                  (part.type === "image_url" ||
+                  part.type === "image" ||
+                  part.type === "file"),
           )
         : []
     const fileParts = [...partsFileParts, ...contentImageParts]
@@ -218,113 +289,12 @@ ${lastMessageText}
 """
 `
 
-    // Validate messages structure before conversion
-    if (!messages || !Array.isArray(messages)) {
-        return Response.json(
-            { error: "Invalid messages format: expected array" },
-            { status: 400 }
-        )
-    }
+    const normalizedMessages = normalizeDiagramMessages(messages)
 
-    // Validate each message has required structure
-    for (let i = 0; i < messages.length; i++) {
-        const message = messages[i]
-        
-        if (!message || typeof message !== 'object') {
-            return Response.json(
-                { error: `Invalid message format: expected object at index ${i}` },
-                { status: 400 }
-            )
-        }
-        if (!message.role || typeof message.role !== 'string') {
-            return Response.json(
-                { error: `Invalid message format: missing role at index ${i}` },
-                { status: 400 }
-            )
-        }
-        // Vercel AI SDK can send messages with different content formats
-        // - messages with parts array (our custom format)
-        // - messages with content array (standard format)
-        // - messages with content string (standard format)
-        if (!message.parts && !message.content) {
-            return Response.json(
-                { error: `Invalid message format: missing content or parts at index ${i}, message: ${JSON.stringify(message)}` },
-                { status: 400 }
-            )
-        }
-        if (message.parts && !Array.isArray(message.parts)) {
-            return Response.json(
-                { error: `Invalid message format: parts must be array at index ${i}` },
-                { status: 400 }
-            )
-        }
-        if (message.content && typeof message.content !== 'string' && !Array.isArray(message.content)) {
-            return Response.json(
-                { error: `Invalid message format: content must be string or array at index ${i}` },
-                { status: 400 }
-            )
-        }
-    }
-
-    // Normalize messages to expected format (convert content to parts if needed)
-    const normalizedMessages = messages.map((message: any, _index: number) => {
-        // Handle completely malformed messages
-        if (!message) {
-            return { role: 'user', parts: [{ type: 'text', text: '' }] }
-        }
-        
-        // If message already has parts, keep it as is
-        if (message.parts && Array.isArray(message.parts)) {
-            return message
-        }
-        
-        // If message has content, convert to parts format
-        if (message.content) {
-            let parts: any[] = []
-            
-            if (typeof message.content === 'string') {
-                // Convert string content to text part
-                parts = [{ type: 'text', text: message.content }]
-            } else if (Array.isArray(message.content)) {
-                // Convert content array to parts array
-                parts = message.content.map((item: any) => {
-                    if (typeof item === 'string') {
-                        return { type: 'text', text: item }
-                    } else if (item.type === 'text') {
-                        return { type: 'text', text: item.text || '' }
-                    } else if (item.type === 'image') {
-                        return { type: 'image', image: item.image || item.url, mimeType: item.mimeType }
-                    } else if (item.type === "image_url") {
-                        return {
-                            type: "image",
-                            image: item.image_url?.url || item.url || "",
-                            mimeType: item.mimeType,
-                        }
-                    } else if (item.type === "file") {
-                        return {
-                            type: "image",
-                            image: item.url || item.image || "",
-                            mimeType: item.mediaType || item.mimeType,
-                        }
-                    }
-                    return { type: 'text', text: String(item) }
-                })
-            }
-            
-            return { ...message, parts, content: undefined }
-        }
-        
-        // Handle messages with no content and no parts but have role
-        if (message.role) {
-            return { ...message, parts: [] }
-        }
-        
-        // Fallback: create default message structure
-        return { role: 'user', parts: [{ type: 'text', text: '' }] }
-    })
-
-    // Convert UIMessages to ModelMessages and add system message
-    const modelMessages = convertToModelMessages(normalizedMessages)
+    // The AI SDK expects UIMessage parts; legacy image content is retained at this boundary.
+    const modelMessages = convertToModelMessages(
+        normalizedMessages as unknown as Array<Omit<UIMessage, "id">>,
+    )
 
     // Fix tool call inputs for Bedrock API (requires JSON objects, not strings)
     const fixedMessages = fixToolCallInputs(modelMessages)
@@ -399,14 +369,14 @@ ${lastMessageText}
 
                 // Add image parts back
                 for (const filePart of fileParts) {
-                    const imageUrl =
-                        filePart?.url ||
-                        filePart?.image ||
-                        filePart?.image_url?.url
-                    if (!imageUrl) continue
+                    const resolvedImageUrl =
+                        stringValue(filePart.url) ||
+                        stringValue(filePart.image) ||
+                        imageUrl(filePart.image_url)
+                    if (!resolvedImageUrl) continue
                     contentParts.push({
                         type: "image",
-                        image: imageUrl,
+                        image: resolvedImageUrl,
                         mimeType: filePart.mediaType || filePart.mimeType,
                     })
                 }
@@ -457,7 +427,7 @@ ${lastMessageText}
     const stream = createUIMessageStream({
         // A retry after a failed tool call continues the same assistant message. Without the conversation the
         // stream starts under a fresh message id, and the client shows the earlier steps a second time.
-        originalMessages: Array.isArray(messages) ? messages : [],
+        originalMessages: Array.isArray(messages) ? messages as unknown as UIMessage[] : [],
         execute: async ({ writer }) => {
             // Reading the uploaded files, as a step in the chat. A data part with one id (named "sketch"
             // as saved messages carry it), so each write replaces the last; never sent back to the model.
