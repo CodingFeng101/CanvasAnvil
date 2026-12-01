@@ -1,5 +1,9 @@
 import type { InternalPlan, SinglePlan, BuildingPlan, DesignIssue, RoomArea } from '../lib/design/types';
 import { auditElec, type ElecAudit } from '../lib/design/elec-audit';
+import { getUiLanguage } from '@/shared/i18n';
+
+/** A message the user may see, in the interface language. */
+const say = (zh: string, en: string) => (getUiLanguage() === 'zh' ? zh : en);
 
 export const REQUIRED_API = ['app', 'replacePlan', 'runChecks', 'makeFurn', 'CAT', 'dxfBytes', 'shot2d', 'fit2D'] as const;
 export type DesignerApi = {
@@ -26,13 +30,13 @@ type ExportStep = string | number | { text: string } | { until: (api: DesignerAp
 const IN_3D: ExportStep = { until: d => (d.app as { view?: string }).view === '3d' && !!d.S3?.ready, retry: '[data-view="3d"]' };
 const ENTER_3D: ExportStep[] = ['[data-view="3d"]', IN_3D, 2000, IN_3D, '#camReset', 1200, IN_3D];
 export const DESIGNER_EXPORTS = {
-  quote: { name: '报价单', steps: ['#quoteBtn', 400, '#qCsv'], after: ['#qX'] as ExportStep[], timeout: 30000 },
-  drawings: { name: '施工图', steps: [{ text: '整套施工图' }], after: [] as ExportStep[], timeout: 90000 },
-  planDxf: { name: '平面图 DXF', steps: ['[data-exp="dxf"]'], after: [] as ExportStep[], timeout: 30000 },
-  mepDxf: { name: '水电图 DXF', steps: ['[data-exp="dxf-mep"]'], after: [] as ExportStep[], timeout: 30000 },
-  colour: { name: '彩平图', steps: [...ENTER_3D, '[data-exp="colorplan"]'], after: ['[data-view="2d"]'] as ExportStep[], timeout: 90000 },
-  render: { name: '3D 效果图', steps: [...ENTER_3D, '#renderBtn'], after: ['[data-view="2d"]'] as ExportStep[], timeout: 240000 },
-} satisfies Record<string, { name: string; steps: ExportStep[]; after: ExportStep[]; timeout: number }>;
+  quote: { name: '报价单', enName: 'quote', steps: ['#quoteBtn', 400, '#qCsv'], after: ['#qX'] as ExportStep[], timeout: 30000 },
+  drawings: { name: '施工图', enName: 'drawing set', steps: [{ text: '整套施工图' }], after: [] as ExportStep[], timeout: 90000 },
+  planDxf: { name: '平面图 DXF', enName: 'plan DXF', steps: ['[data-exp="dxf"]'], after: [] as ExportStep[], timeout: 30000 },
+  mepDxf: { name: '水电图 DXF', enName: 'MEP DXF', steps: ['[data-exp="dxf-mep"]'], after: [] as ExportStep[], timeout: 30000 },
+  colour: { name: '彩平图', enName: 'colour plan', steps: [...ENTER_3D, '[data-exp="colorplan"]'], after: ['[data-view="2d"]'] as ExportStep[], timeout: 90000 },
+  render: { name: '3D 效果图', enName: '3D render', steps: [...ENTER_3D, '#renderBtn'], after: ['[data-view="2d"]'] as ExportStep[], timeout: 240000 },
+} satisfies Record<string, { name: string; enName: string; steps: ExportStep[]; after: ExportStep[]; timeout: number }>;
 export type DesignerExportKey = keyof typeof DESIGNER_EXPORTS;
 export type DesignerExportResult = { key: DesignerExportKey; name: string; blob?: Blob; fileName?: string; error?: string };
 
@@ -206,7 +210,7 @@ async function captureExports(doc: Document, api: () => DesignerApi, keys: Desig
     const element = typeof step === 'string'
       ? doc.querySelector<HTMLElement>(step)
       : Array.from(doc.querySelectorAll<HTMLElement>('button, [role=menuitem], a, li')).find(item => item.textContent?.replace(/\s+/g, ' ').trim().startsWith(step.text));
-    if (!element) throw new Error(`设计器里没有找到 ${typeof step === 'string' ? step : step.text}`);
+    if (!element) throw new Error(say(`设计器里没有找到 ${typeof step === 'string' ? step : step.text}`, `Not found in the designer: ${typeof step === 'string' ? step : step.text}`));
     element.click();
   };
   const run = async (steps: ExportStep[]) => {
@@ -216,7 +220,7 @@ async function captureExports(doc: Document, api: () => DesignerApi, keys: Desig
         const start = Date.now();
         let pressed = start;
         while (!step.until(api() as DesignerApi & { S3?: { ready?: boolean } })) {
-          if (Date.now() - start > 60000) throw new Error('等待 3D 视图超时');
+          if (Date.now() - start > 60000) throw new Error(say('等待 3D 视图超时', 'Timed out waiting for the 3D view'));
           if (step.retry && Date.now() - pressed > 3000) { pressed = Date.now(); press(step.retry); }
           await sleep(100);
         }
@@ -229,11 +233,11 @@ async function captureExports(doc: Document, api: () => DesignerApi, keys: Desig
   const results: DesignerExportResult[] = [];
   try {
     for (const [index, key] of keys.entries()) {
-      const { name, steps, after, timeout } = DESIGNER_EXPORTS[key];
+      const { name, enName, steps, after, timeout } = DESIGNER_EXPORTS[key];
       onStep?.(key, index);
       try {
         const file = new Promise<{ blob: Blob; fileName: string }>((resolve, reject) => {
-          const timer = setTimeout(() => { waiting = null; reject(new Error(`没有等到${name}（${Math.round(timeout / 1000)} 秒）`)); }, timeout);
+          const timer = setTimeout(() => { waiting = null; reject(new Error(say(`没有等到${name}（${Math.round(timeout / 1000)} 秒）`, `The ${enName} did not arrive (${Math.round(timeout / 1000)} s)`))); }, timeout);
           waiting = value => { clearTimeout(timer); waiting = null; resolve(value); };
         });
         file.catch(() => {});

@@ -123,7 +123,7 @@ export function HouseDesignerFrame({ session, onFocus, onFixIssue, canRecognize 
       detach();
       untheme();
       if (initialized) session.detachBridge(bridge);
-      else request.reject(new Error('设计器加载已取消 / Designer loading cancelled'));
+      else request.reject(new Error(tr('设计器加载已取消', 'Designer loading cancelled')));
       if (bridgeRef.current === bridge) bridgeRef.current = undefined;
       delete (window as DesignerWindow).__CA_HPD_PRESET__;
     };

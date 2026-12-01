@@ -12,6 +12,7 @@ import { getLineageVersions, type SelectedImageInfo } from '../canvas/lineage';
 import { VersionStrip } from '../chat/version-strip';
 import { call, connect, readBlob, writeBlob } from './bridge';
 import { canvasStore, loadState, type Operation } from './storage';
+import { say } from './say';
 
 export function NativeCanvas() {
   const apiRef = useRef<ExcalidrawImperativeAPI | null>(null);
@@ -74,7 +75,7 @@ export function NativeCanvas() {
           refresh(value => value + 1);
         }
         setError('');
-      } catch (reason) { setError(`同步失败 ${String(reason)}`); }
+      } catch (reason) { setError(say(`同步失败 ${String(reason)}`, `Sync failed: ${String(reason)}`)); }
       finally { polling.current = false; }
     }, 1000);
     return () => clearInterval(timer);
@@ -100,4 +101,4 @@ export function NativeCanvas() {
   </div>;
 }
 connect().then(loadState).then(() => createRoot(document.getElementById('root')!).render(<NativeCanvas />))
-  .catch(error => { document.getElementById('root')!.textContent = `画布接入失败 ${String(error)}`; });
+  .catch(error => { document.getElementById('root')!.textContent = say(`画布接入失败 ${String(error)}`, `The canvas could not connect: ${String(error)}`); });

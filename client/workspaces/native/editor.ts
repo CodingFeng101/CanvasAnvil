@@ -1,5 +1,6 @@
 import { call, connect, readBlob, writeBlob } from '../canvas/skill/bridge';
 import type { DiagramOperation } from '../diagram/lib/diagram-operations';
+import { say } from '../canvas/skill/say';
 
 export type Command = { id: string; action: string; baseRevision: number; xml?: string; operations?: DiagramOperation[]; mode?: 'create' | 'edit'; layout?: string; payload?: unknown; plan?: unknown; allowReplace?: boolean; format: string };
 export interface EditorAdapter {
@@ -42,7 +43,7 @@ export async function runEditor(adapter: EditorAdapter) {
       const { commands } = await call<{ commands: Command[] }>('get_editor_commands');
       for (const command of commands) {
         try {
-          if (command.baseRevision !== revision) throw new Error('画布已修改，请读取最新版本后重试');
+          if (command.baseRevision !== revision) throw new Error(say('画布已修改，请读取最新版本后重试', 'The canvas has changed; read the latest version and try again'));
           document.getElementById('root')!.style.pointerEvents = 'none';
           if (command.action === 'export') {
             const data = await adapter.export(command.format);

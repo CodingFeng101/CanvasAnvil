@@ -1045,8 +1045,8 @@ const getPptTag = (slideId: string, title: string, kind: "outline" | "slide_imag
                                   type="button"
                                   onClick={() => onRemoveAttachment(a.id)}
                                   className="text-muted-foreground/80 hover:text-foreground transition-colors"
-                                  title="Remove attachment"
-                                  aria-label="Remove attachment"
+                                  title={trText("移除附件", "Remove attachment")}
+                                  aria-label={trText("移除附件", "Remove attachment")}
                                 >
                                   ×
                                 </button>

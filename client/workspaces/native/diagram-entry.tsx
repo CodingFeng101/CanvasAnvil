@@ -6,6 +6,7 @@ import { applyDiagramOperations } from '../diagram/lib/diagram-operations';
 import { runEditor } from './editor';
 import { correctDiagramLayout } from './diagram-layout';
 import './editor.css';
+import { say } from '../canvas/skill/say';
 
 const blank = '<mxfile><diagram name="Page-1"><mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/></root></mxGraphModel></diagram></mxfile>';
 const drawio = createRef<DrawIoEmbedRef>();
@@ -18,7 +19,7 @@ let mounted = false;
 let editorLoaded = false;
 function waitFor<T>(start: (resolve: (value: T) => void) => void) {
   return new Promise<T>((resolve, reject) => {
-    const timeout = setTimeout(() => reject(new Error('draw.io 响应超时，请检查网络后重新打开画布')), 30000);
+    const timeout = setTimeout(() => reject(new Error(say('draw.io 响应超时，请检查网络后重新打开画布', 'draw.io did not answer; check the network and open the canvas again'))), 30000);
     start(value => { clearTimeout(timeout); resolve(value); });
   });
 }

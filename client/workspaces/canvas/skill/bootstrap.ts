@@ -1,4 +1,5 @@
 import { App } from '@modelcontextprotocol/ext-apps';
+import { say } from './say';
 
 const app = new App({ name: 'CanvasAnvil', version: '1.0.0' }, {});
 type Target = { projectDir: string; editor?: string };
@@ -21,11 +22,11 @@ async function load() {
   let total = 1;
   for (let chunk = 0; chunk < total; chunk++) {
     const response = await app.callServerTool({ name: 'get_canvas_widget_chunk', arguments: { projectDir, chunk, editor } });
-    if (response.isError) throw new Error('无法加载画布资源');
+    if (response.isError) throw new Error(say('无法加载画布资源', 'Could not load the canvas'));
     const data = response.structuredContent as { data: string; total: number };
     total = data.total;
     chunks.push(Uint8Array.from(atob(data.data), character => character.charCodeAt(0)));
-    document.getElementById('loading')!.textContent = `正在加载画布 ${chunk + 1}/${total}`;
+    document.getElementById('loading')!.textContent = say(`正在加载画布 ${chunk + 1}/${total}`, `Loading the canvas ${chunk + 1}/${total}`);
   }
   const stream = new Blob(chunks as BlobPart[]).stream().pipeThrough(new DecompressionStream('gzip'));
   const html = await new Response(stream).text();
@@ -40,4 +41,4 @@ async function load() {
   const url = URL.createObjectURL(new Blob([script], { type: 'text/javascript' }));
   try { await import(/* @vite-ignore */ url); } finally { URL.revokeObjectURL(url); }
 }
-void load().catch(error => { document.getElementById('loading')!.textContent = `加载失败 ${String(error)}`; });
+void load().catch(error => { document.getElementById('loading')!.textContent = say(`加载失败 ${String(error)}`, `Loading failed: ${String(error)}`); });

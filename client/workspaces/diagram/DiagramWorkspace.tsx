@@ -13,6 +13,7 @@ import {
 import { CanvasSheet, sheetHandleClass } from "@/shared/ui/canvas-sheet"
 import { DiagramProvider, useDiagram } from "@/workspaces/diagram/state/diagram-context"
 import { useTheme } from "@/shared/theme"
+import { useUiLanguage } from "@/shared/i18n/language"
 import { Button } from "@/shared/ui/button"
 import { DRAWIO_LOAD_TIMEOUT_MS, drawioSettleDelay, drawioSources, findLocalDrawio, nextDrawioSource } from "@/workspaces/diagram/lib/drawio-source"
 import { useDiagramT } from "@/workspaces/diagram/lib/translations"
@@ -72,6 +73,8 @@ function DiagramCanvas() {
     const { drawioRef, handleDiagramExport, onDrawioLoad, resetDrawioReady, isDrawioReady } =
         useDiagram()
     const t = useDiagramT()
+    // draw.io picks its menu language from the lang parameter, else the browser's.
+    const uiLang = useUiLanguage()
     const pane = useCanvasPaneState({ kind: t("canvas.kind"), icon: Layers, variant: "diagram" })
     const [isMobile, setIsMobile] = useState(false)
     // Theme is app-wide now; this canvas only mirrors it into the draw.io embed.
@@ -164,7 +167,7 @@ function DiagramCanvas() {
             <DiagramSheet flush={isMobile}>
                 <div className="h-full overflow-hidden">
                     {sources && <DrawIoEmbed
-                        key={`drawio-${darkMode}-${sourceIndex}-${loadAttempt}`}
+                        key={`drawio-${darkMode}-${uiLang}-${sourceIndex}-${loadAttempt}`}
                         ref={drawioRef}
                         onExport={handleDiagramExport}
                         onLoad={onEditorLoad}
@@ -178,6 +181,7 @@ function DiagramCanvas() {
                             noSaveBtn: true,
                             noExitBtn: true,
                             dark: darkMode,
+                            lang: uiLang,
                         }}
                         configuration={{ css: drawioChromeCss(darkMode) }}
                     />}

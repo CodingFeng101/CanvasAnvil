@@ -3,6 +3,7 @@ import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { AlertTriangle, Check, Info, Loader2, X } from "lucide-react";
 import { cn } from "@/shared/lib/utils";
 import { usePreferences } from "@/shared/preferences";
+import { getUiLanguage } from "@/shared/i18n";
 
 /**
  * The app's own notices: a card at the top of the window that says what happened (the title), why
@@ -221,7 +222,7 @@ function NoticeCard({ notice }: { notice: Notice }) {
           {notice.tone !== "loading" ? (
             <button
               type="button"
-              aria-label="Close"
+              aria-label={getUiLanguage() === "zh" ? "关闭" : "Close"}
               onClick={() => dismiss(notice.id)}
               className="absolute right-2 top-2 flex size-6 items-center justify-center rounded-md text-muted-foreground/70 opacity-0 transition-[opacity,background-color,color] duration-fast hover:bg-foreground/[0.06] hover:text-foreground focus-visible:opacity-100 group-hover:opacity-100"
             >

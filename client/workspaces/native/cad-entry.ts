@@ -7,6 +7,7 @@ import type { WorkspaceStore } from '@/shared/storage/indexed-db-store';
 import { runEditor } from './editor';
 import { unwrapCadPlan } from '../cad/lib/design/cad-plan';
 import './editor.css';
+import { say } from '../canvas/skill/say';
 
 let record: unknown = null;
 /** The confirmed cad_plan: its decisions carry the wiring preferences applied after every MEP layout. */
@@ -32,7 +33,7 @@ void runEditor({
     session.setLoader(async preset => {
       nativeWindow.__CA_HPD_PRESET__ = { id: 'native-' + crypto.randomUUID(), ...preset };
       frame = window.document.createElement('iframe');
-      frame.title = '户型设计器';
+      frame.title = say('户型设计器', 'House designer');
       window.document.getElementById('root')!.replaceChildren(frame);
       frame.srcdoc = html;
       const bridge = createDesignerBridge(api, () => (frame.contentWindow as Window & { __CA_HPD_ERRORS__?: string[] })?.__CA_HPD_ERRORS__ ?? [], () => frame.contentDocument ?? undefined);
@@ -43,7 +44,7 @@ void runEditor({
     await session.hydrate();
     if (session.getSnapshot().design) await session.ensureReady();
     else {
-      window.document.getElementById('root')!.textContent = '在 Codex 对话中描述户型需求，或提供原始户型图';
+      window.document.getElementById('root')!.textContent = say('在 Codex 对话中描述户型需求，或提供原始户型图', 'Describe the home in the Codex chat, or share an existing floor plan');
     }
   },
   async read() {

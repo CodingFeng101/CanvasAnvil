@@ -1,4 +1,5 @@
 import { App } from '@modelcontextprotocol/ext-apps';
+import { say } from './say';
 
 /**
  * How an editor page reaches its tools: through the host when it runs as an inline MCP App widget, or over
@@ -15,7 +16,7 @@ async function callTool(name: string, args: Record<string, unknown>): Promise<To
   const response = await fetch(`/call?token=${encodeURIComponent(http.token)}`, {
     method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name, arguments: args }),
   });
-  if (!response.ok && response.status !== 500) throw new Error(`画布服务没有响应（${response.status}），请重新打开画布`);
+  if (!response.ok && response.status !== 500) throw new Error(say(`画布服务没有响应（${response.status}），请重新打开画布`, `The canvas service did not answer (${response.status}); open the canvas again`));
   return await response.json() as ToolResult;
 }
 let projectDir = '';
@@ -35,7 +36,7 @@ export async function connect() {
 export async function call<T>(name: string, args: Record<string, unknown> = {}): Promise<T> {
   await targetReady;
   const result = await callTool(name, { ...args, projectDir, editor: nativeWindow.__CANVAS_EDITOR__ ?? 'canvas' });
-  if (result.isError) throw new Error(result.content?.find(item => item.type === 'text')?.text || '画布操作失败');
+  if (result.isError) throw new Error(result.content?.find(item => item.type === 'text')?.text || say('画布操作失败', 'The canvas action failed'));
   return result.structuredContent as T;
 }
 export async function writeBlob(text: string) {
