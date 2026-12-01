@@ -24,7 +24,7 @@
   <a href="README.md">English</a>
 </p>
 
-https://github.com/user-attachments/assets/582c70ae-38df-4949-913c-c3f4369a7c8c
+https://github.com/user-attachments/assets/bbb01650-569e-4823-8a8c-dd71fa8ed582
 
 <p align="center">
   <strong>⭐ 如果 CanvasAnvil 对你有帮助，欢迎给仓库点个 Star，也可以 Fork 一份继续扩展你自己的画布工作流。</strong>

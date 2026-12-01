@@ -24,7 +24,7 @@
   <a href="README.zh-CN.md">Chinese</a>
 </p>
 
-https://github.com/user-attachments/assets/582c70ae-38df-4949-913c-c3f4369a7c8c
+https://github.com/user-attachments/assets/bbb01650-569e-4823-8a8c-dd71fa8ed582
 
 <p align="center">
   <strong>⭐ If CanvasAnvil helps your workflow, please star the repo and fork it for your own canvas experiments.</strong>
