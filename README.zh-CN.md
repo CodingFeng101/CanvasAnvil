@@ -194,7 +194,7 @@ CanvasAnvil 为每个画布都提供了专用本地 skill，用来保证工作�
 
 ## 🚀 快速开始
 
-不想自己装环境，可以直接下载 [Windows 桌面版](https://github.com/CodingFeng101/CanvasAnvil/releases/latest)，装好就能用，作品和密钥只存在自己电脑上。下面是从源码运行的步骤。
+不想自己装环境，可以直接下载 [Windows 桌面版](https://github.com/CodingFeng101/CanvasAnvil/releases/latest/download/CanvasAnvil-Setup.exe)，装好就能用，作品和密钥只存在自己电脑上。下面是从源码运行的步骤。
 
 1. 安装依赖
 

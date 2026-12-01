@@ -2,7 +2,8 @@ name: Release Windows desktop app
 
 # On every v* tag (the same tags that publish the Docker image), build the Windows installer with
 # `npm run desktop:build` and attach it to that tag's GitHub Release, creating the Release if needed.
-# The portal and README "download" links point at releases/latest.
+# The portal, Settings and README "download" links point at releases/latest/download/CanvasAnvil-Setup.exe,
+# so the installer keeps that name (no version) and is the Release's only installer.
 
 on:
   push:
@@ -50,8 +51,13 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          exe=$(ls build/desktop/out/CanvasAnvil-Setup-*.exe)
+          exe=build/desktop/out/CanvasAnvil-Setup.exe
+          test -f "$exe"
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             gh release create "$TAG" --title "CanvasAnvil $TAG" --generate-notes
           fi
           gh release upload "$TAG" "$exe" --clobber
+          # Drop installers uploaded under an older name (e.g. CanvasAnvil-Setup-1.0.0.exe).
+          gh release view "$TAG" --json assets -q '.assets[].name' | grep -E '^CanvasAnvil-Setup-.*\.exe$' | while read -r old; do
+            gh release delete-asset "$TAG" "$old" -y
+          done

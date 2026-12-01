@@ -192,7 +192,7 @@ Editable PPTX export uses the host model too: the agent rebuilds the slides step
 
 ## 🚀 Quick Start
 
-To skip the setup, download the [Windows desktop app](https://github.com/CodingFeng101/CanvasAnvil/releases/latest): install it and go; works and keys stay on your computer. The steps below run it from source.
+To skip the setup, download the [Windows desktop app](https://github.com/CodingFeng101/CanvasAnvil/releases/latest/download/CanvasAnvil-Setup.exe): install it and go; works and keys stay on your computer. The steps below run it from source.
 
 1. Install dependencies
 

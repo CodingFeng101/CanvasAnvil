@@ -16,7 +16,7 @@ export const img = (name: string, size: "sm" | "md" = "md") => `${P}${name}-${si
 
 export const REPO_URL = "https://github.com/CodingFeng101/CanvasAnvil";
 /** The Windows installer: the newest release, so a new build needs no change here. */
-export const DESKTOP_URL = `${REPO_URL}/releases/latest`;
+export const DESKTOP_URL = `${REPO_URL}/releases/latest/download/CanvasAnvil-Setup.exe`;
 
 /** Each canvas owns one swatch (backgrounds, dots) and a deeper ink for small marks. */
 export const CANVAS: Record<PortalWorkspace, { name: L; swatch: string; ink: string }> = {

@@ -5,7 +5,8 @@
 // Python with every package the server's scripts import — and has electron-builder package that folder.
 // The staged package.json has no dependencies, so none of the repo's node_modules are shipped; the Node
 // scripts the server spawns are bundled with esbuild instead.
-// Output: build/desktop/out/CanvasAnvil-Setup-<version>.exe
+// Output: build/desktop/out/CanvasAnvil-Setup.exe -- no version in the name, so the download links can point at
+// releases/latest/download/CanvasAnvil-Setup.exe and always fetch the newest installer.
 //
 // The Python is the official embeddable build from python.org plus wheels installed by this computer's
 // Python (`PYTHON`, else `python` on PATH: any 3.x with pip). It is cached in build/desktop-cache, keyed by
@@ -178,8 +179,8 @@ await builder.build({
     // signAndEditExecutable stays on (no certificate, so nothing is signed) so the icon is written into the exe.
     win: { target: "nsis", icon: path.join(stage, "icon.png") },
     // Per-user install (no admin prompt) into a folder the app can write its runs/ into.
-    nsis: { oneClick: false, perMachine: false, allowToChangeInstallationDirectory: true, artifactName: "CanvasAnvil-Setup-${version}.${ext}" },
+    nsis: { oneClick: false, perMachine: false, allowToChangeInstallationDirectory: true, artifactName: "CanvasAnvil-Setup.${ext}" },
   },
 });
 
-console.log(`\nInstaller: ${path.join(out, "out", `CanvasAnvil-Setup-${pkg.version}.exe`)}`);
+console.log(`\nInstaller: ${path.join(out, "out", "CanvasAnvil-Setup.exe")}`);

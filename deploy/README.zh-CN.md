@@ -107,7 +107,7 @@ docker run --rm -p 8001:8080 canvasanvil/app:latest
 npm run desktop:build
 ```
 
-先构建网页（`dist/`），再由 `desktop/build.mjs` 把 Electron 入口、打成单文件的服务端、`dist/`、`resources/`、`skill/`、可编辑 PPT 流水线和一份自带的 Python 放进 `build/desktop/app`，用 electron-builder 打包。自带的 Python 是 python.org 的嵌入版加上 `server/recognizer` 和 `scripts/slide-agent` 两份 requirements 的 wheel，用本机 Python 的 pip 装（任意 3.x 带 pip 即可，可用 `PYTHON` 指定），缓存在 `build/desktop-cache`，只有第一次打包会下载。安装包在 `build/desktop/out/CanvasAnvil-Setup-<版本>.exe`。国内网络可先设 `ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/` 和 `ELECTRON_BUILDER_BINARIES_MIRROR=https://npmmirror.com/mirrors/electron-builder-binaries/`。
+先构建网页（`dist/`），再由 `desktop/build.mjs` 把 Electron 入口、打成单文件的服务端、`dist/`、`resources/`、`skill/`、可编辑 PPT 流水线和一份自带的 Python 放进 `build/desktop/app`，用 electron-builder 打包。自带的 Python 是 python.org 的嵌入版加上 `server/recognizer` 和 `scripts/slide-agent` 两份 requirements 的 wheel，用本机 Python 的 pip 装（任意 3.x 带 pip 即可，可用 `PYTHON` 指定），缓存在 `build/desktop-cache`，只有第一次打包会下载。安装包在 `build/desktop/out/CanvasAnvil-Setup.exe`（名字里不带版本号，`releases/latest/download/CanvasAnvil-Setup.exe` 永远下到最新版）。国内网络可先设 `ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/` 和 `ELECTRON_BUILDER_BINARIES_MIRROR=https://npmmirror.com/mirrors/electron-builder-binaries/`。
 
 - 按用户安装，不需要管理员权限；没有代码签名，SmartScreen 拦截时点“更多信息 → 仍要运行”。
 - 本地服务固定监听 `127.0.0.1:38001`（被占用时依次试 38002–38005）。作品存在这个地址的浏览器存储里，和网页端各存各的，可以用设置里的备份导出 / 导入迁移。

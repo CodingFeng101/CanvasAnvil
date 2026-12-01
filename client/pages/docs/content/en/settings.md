@@ -72,4 +72,4 @@ Four kinds (overview, tutorials, what's new, best practices), shown one kind at 
 
 ## About
 
-The version, GitHub, the changelog and a place to report problems. "Get the desktop app" opens the GitHub releases page for the latest Windows installer; the portal's top bar and footer link there too.
+The version, GitHub, the changelog and a place to report problems. "Get the desktop app" downloads the latest Windows installer directly; the portal's top bar and footer link there too.
