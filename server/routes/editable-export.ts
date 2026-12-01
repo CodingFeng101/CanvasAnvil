@@ -47,6 +47,8 @@ interface Job {
 const jobs = new Map<string, Job>();
 const ROOT = process.cwd();
 const PIPELINE = path.join(ROOT, "scripts", "slide-agent", "pipeline.ts");
+// The desktop app has no tsx: desktop/build.mjs ships the pipeline pre-bundled next to its scripts.
+const BUNDLED_PIPELINE = path.join(ROOT, "scripts", "slide-agent", "pipeline.mjs");
 const RUNS = path.join(ROOT, "runs", "editable-export");
 const OUTPUT = path.join("out", "editable.pptx");
 const IMAGE_TYPES: Record<string, string> = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg" };
@@ -147,7 +149,7 @@ function start(job: Job) {
   const inputs = Array.from({ length: job.count }, (_, i) => slidePath(job, i));
   const child = spawn(
     process.execPath,
-    ["--import", "tsx", PIPELINE, "--run", job.dir, "--qa-rounds", String(job.qaRounds), ...inputs],
+    [...(existsSync(BUNDLED_PIPELINE) ? [BUNDLED_PIPELINE] : ["--import", "tsx", PIPELINE]), "--run", job.dir, "--qa-rounds", String(job.qaRounds), ...inputs],
     { cwd: ROOT, windowsHide: true, env: pipelineEnv(job.models!) },
   );
   job.state = "running";
@@ -203,12 +205,6 @@ export async function POST(req: Request) {
   }
 
   if (body.action === "create") {
-    // The Windows desktop app ships without the pipeline's tsx, Python and PowerPoint dependencies.
-    if (process.env.CANVASANVIL_DESKTOP) {
-      return Response.json({
-        error: "桌面版不支持导出可编辑 PPT：请在 设置 → 技能 里安装 ppt-skill，用 Claude Code / Codex 完成。 (Editable export is not available in the desktop app; install ppt-skill from Settings → Skills and run it in Claude Code / Codex.)",
-      }, { status: 501 });
-    }
     if ([...jobs.values()].some((job) => job.state === "uploading" || job.state === "running")) {
       return Response.json({ error: "busy" }, { status: 409 });
     }

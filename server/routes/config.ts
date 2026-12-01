@@ -13,9 +13,9 @@ export async function GET() {
         defaultBaseUrl: process.env.AI_BASE_URL || "",
         // Floorplan upload runs the designer's recognition scripts on this server (Python).
         cadRecognizer: await cadRecognizerAvailable(),
-        // The delivery check (交付检查) runs the designer's qa in a headless Chrome / Edge on this server.
-        // Not in the Windows desktop app, which ships without the designer's qa dependencies.
-        cadQa: !process.env.CANVASANVIL_DESKTOP && (await cadQaAvailable()),
+        // The delivery check (交付检查) runs the designer's qa in a headless Chrome / Edge on this server
+        // (the desktop app finds the Edge every Windows ships with, and bundles qa's Node and Python dependencies).
+        cadQa: await cadQaAvailable(),
     })
 }
 

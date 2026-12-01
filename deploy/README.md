@@ -68,6 +68,15 @@ PORT=8001 npm start
 
 Option A: Docker Compose
 
+Use the published image (GitHub Actions pushes `ghcr.io/codingfeng101/canvasanvil` on every `v*` tag):
+
+```bash
+docker compose -f deploy/docker/docker-compose.yml pull
+docker compose -f deploy/docker/docker-compose.yml up -d
+```
+
+Or build the current checkout yourself:
+
 ```bash
 docker compose -f deploy/docker/docker-compose.yml up -d --build
 ```
@@ -98,12 +107,14 @@ Packages the web app and its local server as one Windows installer that runs on 
 npm run desktop:build
 ```
 
-It builds the web client (`dist/`), then `desktop/build.mjs` stages the Electron entry, the server bundled into one file, `dist/`, `resources/` and `skill/` in `build/desktop/app` and packages them with electron-builder. The installer is `build/desktop/out/CanvasAnvil-Setup-<version>.exe`. On a slow network set `ELECTRON_MIRROR` and `ELECTRON_BUILDER_BINARIES_MIRROR` to a mirror first.
+It builds the web client (`dist/`), then `desktop/build.mjs` stages the Electron entry, the server bundled into one file, `dist/`, `resources/`, `skill/`, the editable PPTX pipeline and a private Python in `build/desktop/app` and packages them with electron-builder. The Python is python.org's embeddable build plus the wheels from `server/recognizer` and `scripts/slide-agent` requirements, installed by this computer's pip (any Python 3 with pip; `PYTHON` picks one) and cached in `build/desktop-cache`, so only the first build downloads it. The installer is `build/desktop/out/CanvasAnvil-Setup-<version>.exe`. On a slow network set `ELECTRON_MIRROR` and `ELECTRON_BUILDER_BINARIES_MIRROR` to a mirror first.
 
 - Per-user install, no admin prompt; unsigned, so SmartScreen asks once ("More info → Run anyway").
 - The local server listens on `127.0.0.1:38001` (38002–38005 if taken). Works live in that origin's browser storage, apart from the web app's; move them with the backup export / import in Settings.
 - Server log: `%APPDATA%\CanvasAnvil\server.log`.
-- No Python or other external tools are shipped: floorplan upload appears only when Python with `server/recognizer/requirements.txt` is installed; the delivery check is not offered; editable PPTX export points to ppt-skill instead.
+- It ships its own Python, separate from any installed one: floorplan upload, the delivery check and editable PPTX export work out of the box.
+- The delivery check uses the Edge every Windows has (or an installed Chrome). Editable export renders its page previews with PowerPoint, WPS Presentation or LibreOffice, in that order, and asks for one when none is installed.
+- On every `v*` tag GitHub Actions (`.github/workflows/release-desktop.yml`) builds the installer on Windows and attaches it to that tag's Release.
 
 ## Environment Variables
 

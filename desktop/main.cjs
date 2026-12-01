@@ -15,6 +15,7 @@ const path = require("node:path");
 
 const PORTS = [38001, 38002, 38003, 38004, 38005];
 const ROOT = __dirname;
+const BUNDLED_PYTHON = path.join(ROOT, "python", "python.exe");
 let server = null;
 let win = null;
 let quitting = false;
@@ -57,6 +58,10 @@ async function startServer() {
       LISTEN_HOST: "127.0.0.1",
       WEB_DIST_DIR: path.join(ROOT, "dist"),
       CANVASANVIL_DESKTOP: "1",
+      // The Python the installer ships (floorplan recognition, the delivery check, editable PPTX export).
+      // Its ._pth file keeps it isolated from any Python installed on the computer.
+      ...(fs.existsSync(BUNDLED_PYTHON) ? { PYTHON: BUNDLED_PYTHON } : {}),
+      PYTHONIOENCODING: "utf-8",
     },
     stdio: ["ignore", log, log],
     windowsHide: true,
@@ -87,6 +92,7 @@ function createWindow(port) {
     autoHideMenuBar: true,
     show: false,
     title: "CanvasAnvil",
+    icon: path.join(ROOT, "icon.png"),
     webPreferences: { contextIsolation: true, sandbox: true },
   });
   win.once("ready-to-show", () => win.show());

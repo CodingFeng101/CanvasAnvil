@@ -2,6 +2,14 @@
 
 Every change worth mentioning, newest first.
 
+## 2026-12-01 · v1.0.0
+
+### New
+
+- **Full desktop app**: the Windows app ships its own Python, so floorplan upload, the delivery check and editable PPTX export work without installing anything. Editable export previews fall back to WPS Presentation or LibreOffice when PowerPoint is missing.
+- **Desktop icon**: the installer and window use the canvas-on-anvil icon.
+- **Automatic releases**: a version tag builds the Windows installer and attaches it to the GitHub Release; Docker Compose pulls the image published to GHCR by default.
+
 ## 2026-11-22
 
 ### New

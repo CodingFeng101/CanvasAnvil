@@ -2,7 +2,9 @@ name: canvasanvil
 
 services:
   app:
-    image: canvasanvil/app:latest
+    # Published by .github/workflows/publish-ghcr.yml on every v* tag: `up -d` pulls it,
+    # `up -d --build` builds this checkout instead.
+    image: ghcr.io/codingfeng101/canvasanvil:latest
     container_name: canvasanvil-app
     build:
       context: ../..

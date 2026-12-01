@@ -1,0 +1,20 @@
+<!-- CanvasAnvil app icon: the brand mark (a canvas resting on an anvil) on a warm paper tile.
+     desktop/icon.png is rendered from this file at 512px; electron-builder turns it into the .ico. -->
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FAF8F3"/>
+      <stop offset="1" stop-color="#EDE7DA"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#tile)"/>
+  <rect x="16.5" y="16.5" width="479" height="479" rx="107.5" stroke="#D9CFBE"/>
+  <g transform="translate(64 60) scale(8)">
+    <path d="M24 3.8 42 12.8 24 21.8 6 12.8 24 3.8Z" fill="#C96442"/>
+    <path d="M24 8.6 32.4 12.8 24 17 15.6 12.8 24 8.6Z" fill="#EFB8A2"/>
+    <path d="M8.8 17.5 24 25.1l15.2-7.6v5.7L24 30.8 8.8 23.2v-5.7Z" fill="#B4522F"/>
+    <path d="M16.5 29.3h15l-2.7 4.4h-9.6l-2.7-4.4Z" fill="#7A3520"/>
+    <path d="M13.3 36.6h21.4v4.2H13.3v-4.2Z" fill="#C96442"/>
+    <path d="M10 41.4h28v3.4H10v-3.4Z" fill="#7A3520"/>
+  </g>
+</svg>

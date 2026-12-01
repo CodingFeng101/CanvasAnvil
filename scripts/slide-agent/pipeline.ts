@@ -93,21 +93,40 @@ const emit = (e: ProgressEvent) => console.log(`@@event ${JSON.stringify({ t: Ma
 const runRel = (abs: string) => relative(RUN, abs).replace(/\\/g, "/");
 
 const exportLock = mutex();
+// Windows renders previews through PowerPoint's COM server, or WPS Presentation's (same object model);
+// without either it falls back to LibreOffice like other platforms. Once COM fails it is not tried again.
+let comFailed = false;
 async function exportPreview(pptx: string, outDir: string) {
   mkdirSync(outDir, { recursive: true });
-  if (process.platform !== "win32") {
-    return exec(PYTHON, [join(HERE, "render_preview.py"), pptx, outDir], { cwd: RUN, timeoutMs: 5 * 60_000 });
-  }
-  const q = (s: string) => s.replace(/'/g, "''");
-  const ps = `$ErrorActionPreference='Stop'
-$pp = New-Object -ComObject PowerPoint.Application
+  const libreOffice = () => exec(PYTHON, [join(HERE, "render_preview.py"), pptx, outDir], { cwd: RUN, timeoutMs: 5 * 60_000 });
+  if (process.platform !== "win32") return libreOffice();
+  let com: { code: number | null; out: string } | undefined;
+  if (!comFailed) {
+    const q = (s: string) => s.replace(/'/g, "''");
+    const ps = `$ErrorActionPreference='Stop'
+try { $pp = New-Object -ComObject PowerPoint.Application } catch { $pp = New-Object -ComObject KWPP.Application }
 $p = $pp.Presentations.Open('${q(pptx)}', $true, $false, $false)
 $ratio = $p.PageSetup.SlideHeight / $p.PageSetup.SlideWidth
 $i = 1
 foreach ($s in $p.Slides) { $s.Export((Join-Path '${q(outDir)}' ('slide_{0:D3}.png' -f $i)), 'PNG', 1672, [int](1672 * $ratio)); $i++ }
 $p.Close()
 "exported $($i-1)"`;
-  return exportLock(() => exec("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", ps], { cwd: RUN, timeoutMs: 5 * 60_000 }));
+    // A cold-starting WPS can fail the first call with E_FAIL and then work, hence one retry.
+    for (let attempt = 0; attempt < 2; attempt++) {
+      com = await exportLock(() => exec("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", ps], { cwd: RUN, timeoutMs: 5 * 60_000 }));
+      if (com.code === 0) return com;
+      if (/80040154|class not registered|没有注册类|Cannot load COM type|无法加载 COM 类型/i.test(com.out)) {
+        comFailed = true;
+        break;
+      }
+    }
+  }
+  const lo = await libreOffice();
+  if (lo.code === 0) return lo;
+  return {
+    code: lo.code,
+    out: `Rendering slide previews needs Microsoft PowerPoint, WPS Presentation or LibreOffice on this computer.\n${com ? `${com.out.slice(-1500)}\n` : ""}${lo.out.slice(-1500)}`,
+  };
 }
 
 async function generateImage(cwd: string, promptFile: string, out: string, reference?: string, size?: string) {

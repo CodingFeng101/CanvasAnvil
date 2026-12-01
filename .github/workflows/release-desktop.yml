@@ -1,0 +1,57 @@
+name: Release Windows desktop app
+
+# On every v* tag (the same tags that publish the Docker image), build the Windows installer with
+# `npm run desktop:build` and attach it to that tag's GitHub Release, creating the Release if needed.
+# The portal and README "download" links point at releases/latest.
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to build and attach the installer to (e.g. v1.0.0)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    env:
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      # Installs the wheels into the app's bundled Python (desktop/build.mjs).
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # npm ci's postinstall also downloads draw.io into public/drawio, so the installer works offline.
+      - run: npm ci
+
+      - name: Build installer
+        run: npm run desktop:build
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+
+      - name: Attach to the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          exe=$(ls build/desktop/out/CanvasAnvil-Setup-*.exe)
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "CanvasAnvil $TAG" --generate-notes
+          fi
+          gh release upload "$TAG" "$exe" --clobber
