@@ -110,7 +110,16 @@ await esbuild({ ...nodeBundle, entryPoints: [path.join(slideAgent, "pipeline.ts"
 for (const file of readdirSync(slideAgent)) if (file.endsWith(".py")) cpSync(path.join(slideAgent, file), path.join(slideStage, file));
 cpSync(path.join(slideAgent, "tools"), path.join(slideStage, "tools"), { recursive: true, filter: (src) => !src.includes("__pycache__") });
 
-cpSync(pythonDir, path.join(stage, "python"), { recursive: true, filter: (src) => !src.endsWith(".complete") });
+// Left out to keep the installer small: packages' own test suites, bytecode caches, and OpenCV's FFmpeg
+// (27 MB, for reading video; the scripts only read images).
+cpSync(pythonDir, path.join(stage, "python"), {
+  recursive: true,
+  filter: (src) => {
+    const name = path.basename(src);
+    if (name === ".complete" || name === "tests" || name === "__pycache__") return false;
+    return !/^opencv_videoio_ffmpeg.*\.dll$/i.test(name);
+  },
+});
 // A ._pth file also stops Python putting the script's folder first on sys.path, and the designer's and
 // pipeline's scripts import their neighbours (analyze.py imports imgio). Put it back the way python.exe does.
 writeFileSync(path.join(stage, "python", "Lib", "site-packages", "sitecustomize.py"), [
@@ -128,7 +137,8 @@ writeFileSync(path.join(stage, "python", "Lib", "site-packages", "sitecustomize.
 // The Electron entry, bundled with electron-updater (the stage has no node_modules).
 await esbuild({ bundle: true, platform: "node", format: "cjs", target: "node22", logLevel: "warning", external: ["electron"], entryPoints: [path.join(root, "desktop", "main.cjs")], outfile: path.join(stage, "main.cjs") });
 cpSync(path.join(root, "desktop", "icon.png"), path.join(stage, "icon.png"));
-cpSync(path.join(root, "dist"), path.join(stage, "dist"), { recursive: true });
+// Source maps (about 40 MB) are only for debugging the web build.
+cpSync(path.join(root, "dist"), path.join(stage, "dist"), { recursive: true, filter: (src) => !src.endsWith(".map") });
 cpSync(path.join(root, "resources"), path.join(stage, "resources"), { recursive: true });
 // Floorplan recognition runs this script when the computer has Python with its requirements.
 cpSync(path.join(root, "server", "recognizer"), path.join(stage, "server", "recognizer"), {
@@ -144,6 +154,9 @@ cpSync(path.join(root, "skill"), path.join(stage, "skill"), {
     const parts = rel.split(path.sep);
     if (parts.some((part) => skipDirs.has(part))) return false;
     if (rel.endsWith(".pyc")) return false;
+    // canvas-skill's copies of the other skills (about 60 MB): server/routes/skills.ts fills them in from
+    // skill/<name> when canvas-skill is downloaded or installed.
+    if (/^canvas-skill[\\/]skills[\\/](cad|diagram|ppt)-skill([\\/]|$)/.test(rel)) return false;
     return !/[\\/]config[\\/](image-provider|file-parser)\.json$/.test(rel);
   },
 });
@@ -180,6 +193,9 @@ await builder.build({
     asar: false,
     files: ["**/*"],
     npmRebuild: false,
+    // Chromium's UI strings: only the languages the app has (55 locales would be about 47 MB).
+    electronLanguages: ["zh-CN", "en-US"],
+    compression: "maximum",
     // signAndEditExecutable stays on (no certificate, so nothing is signed) so the icon is written into the exe.
     win: { target: "nsis", icon: path.join(stage, "icon.png") },
     // Where the installed app looks for updates (desktop/main.cjs): this repository's GitHub Releases.

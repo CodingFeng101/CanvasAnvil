@@ -51,12 +51,36 @@ export function isLocalRequest(request: Request): boolean {
 }
 
 const skillDir = (name: SkillName) => path.join(ROOT, name);
+
+/**
+ * canvas-skill is a plugin that carries the other skills under skills/. Those copies equal the top-level
+ * skill folders, so the desktop installer leaves them out (desktop/build.mjs) and they are filled in from
+ * skill/<name> here, so a download or install gets the same files either way.
+ */
+const NESTED: Partial<Record<SkillName, SkillName[]>> = { "canvas-skill": ["cad-skill", "diagram-skill", "ppt-skill"] };
+
+/** Each folder that makes up a skill, with where it goes inside it. */
+function parts(name: SkillName): { dir: string; prefix: string }[] {
+  const list = [{ dir: skillDir(name), prefix: "" }];
+  for (const nested of NESTED[name] ?? []) {
+    if (!existsSync(path.join(skillDir(name), "skills", nested)) && existsSync(skillDir(nested))) {
+      list.push({ dir: skillDir(nested), prefix: path.join("skills", nested) });
+    }
+  }
+  return list;
+}
+
+async function* skillFiles(name: SkillName): AsyncGenerator<{ abs: string; rel: string }> {
+  for (const { dir, prefix } of parts(name)) {
+    for await (const { abs, rel } of walk(dir)) yield { abs, rel: path.join(prefix, rel) };
+  }
+}
 const targetDir = (target: Target, name: SkillName) => path.join(os.homedir(), SKILL_TARGETS[target], name);
 
 async function sizeOf(name: SkillName): Promise<{ files: number; bytes: number }> {
   let files = 0;
   let bytes = 0;
-  for await (const { abs } of walk(skillDir(name))) {
+  for await (const { abs } of skillFiles(name)) {
     files += 1;
     bytes += (await stat(abs)).size;
   }
@@ -85,7 +109,7 @@ export async function GET_ZIP(request: Request): Promise<Response> {
   if (!parsed.success || !existsSync(skillDir(parsed.data))) return Response.json({ error: "Unknown skill" }, { status: 404 });
   const name = parsed.data;
   const zip = new JSZip();
-  for await (const { abs, rel } of walk(skillDir(name))) {
+  for await (const { abs, rel } of skillFiles(name)) {
     zip.file(`${name}/${rel.split(path.sep).join("/")}`, await readFile(abs));
   }
   const body = await zip.generateAsync({ type: "uint8array", compression: "DEFLATE", compressionOptions: { level: 6 } });
@@ -115,10 +139,12 @@ export async function POST_INSTALL(request: Request): Promise<Response> {
     if (existsSync(file)) keep.push({ rel, data: await readFile(file) });
   }
   await rm(dest, { recursive: true, force: true });
-  await cp(skillDir(name), dest, {
-    recursive: true,
-    filter: (src) => !shouldSkip(path.relative(skillDir(name), src)),
-  });
+  for (const { dir, prefix } of parts(name)) {
+    await cp(dir, path.join(dest, prefix), {
+      recursive: true,
+      filter: (src) => !shouldSkip(path.relative(dir, src)),
+    });
+  }
   for (const { rel, data } of keep) await writeFile(path.join(dest, rel), data);
   return Response.json({ ok: true, path: dest });
 }
