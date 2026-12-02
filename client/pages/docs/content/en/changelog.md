@@ -2,6 +2,21 @@
 
 Every change worth mentioning, newest first.
 
+## 2026-12-01 · v1.0.1
+
+### New
+
+- **Desktop auto-update**: the app checks for a new version on launch, downloads it in the background and offers to restart; "Later" installs it on the next quit. Works and settings are kept.
+
+### Improved
+
+- **Smaller installer**: down from 470 MB to about 406 MB (no debug files, extra UI languages or duplicate skill copies, and higher compression).
+- **No download link on the home page**: get the desktop app from Settings → About.
+
+### Fixed
+
+- The Windows installer build failing on GitHub Actions.
+
 ## 2026-12-01 · v1.0.0
 
 ### New
