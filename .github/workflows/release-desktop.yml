@@ -60,6 +60,6 @@ jobs:
           fi
           gh release upload "$TAG" "${files[@]}" --clobber
           # Drop installers uploaded under an older name (e.g. CanvasAnvil-Setup-1.0.0.exe).
-          gh release view "$TAG" --json assets -q '.assets[].name' | grep -E '^CanvasAnvil-Setup-.*\.exe$' | while read -r old; do
+          gh release view "$TAG" --json assets -q '.assets[].name' | { grep -E '^CanvasAnvil-Setup-.*\.exe$' || true; } | while read -r old; do
             gh release delete-asset "$TAG" "$old" -y
           done
