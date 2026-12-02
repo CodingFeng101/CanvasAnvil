@@ -125,7 +125,8 @@ writeFileSync(path.join(stage, "python", "Lib", "site-packages", "sitecustomize.
   "    sys.path.insert(0, os.path.dirname(os.path.abspath(_arg)))",
   "",
 ].join("\n"));
-cpSync(path.join(root, "desktop", "main.cjs"), path.join(stage, "main.cjs"));
+// The Electron entry, bundled with electron-updater (the stage has no node_modules).
+await esbuild({ bundle: true, platform: "node", format: "cjs", target: "node22", logLevel: "warning", external: ["electron"], entryPoints: [path.join(root, "desktop", "main.cjs")], outfile: path.join(stage, "main.cjs") });
 cpSync(path.join(root, "desktop", "icon.png"), path.join(stage, "icon.png"));
 cpSync(path.join(root, "dist"), path.join(stage, "dist"), { recursive: true });
 cpSync(path.join(root, "resources"), path.join(stage, "resources"), { recursive: true });
@@ -165,12 +166,15 @@ writeFileSync(
 
 await builder.build({
   projectDir: stage,
+  // Writes latest.yml (and the installer's .blockmap) beside the installer; the release workflow uploads them.
+  publish: "never",
   win: ["nsis"],
   config: {
     appId: "com.canvasanvil.desktop",
     productName: "CanvasAnvil",
     electronVersion,
-    electronDist: path.join(root, "node_modules", "electron", "dist"),
+    // The Electron npm ci unpacked, when it did (a fresh install may skip it); otherwise electron-builder downloads it.
+    ...(existsSync(path.join(root, "node_modules", "electron", "dist", "electron.exe")) ? { electronDist: path.join(root, "node_modules", "electron", "dist") } : {}),
     directories: { output: path.join(out, "out") },
     // The server reads resources/ and skill/ from its working directory, which cannot be inside an asar.
     asar: false,
@@ -178,9 +182,11 @@ await builder.build({
     npmRebuild: false,
     // signAndEditExecutable stays on (no certificate, so nothing is signed) so the icon is written into the exe.
     win: { target: "nsis", icon: path.join(stage, "icon.png") },
+    // Where the installed app looks for updates (desktop/main.cjs): this repository's GitHub Releases.
+    publish: [{ provider: "github", owner: "CodingFeng101", repo: "CanvasAnvil" }],
     // Per-user install (no admin prompt) into a folder the app can write its runs/ into.
     nsis: { oneClick: false, perMachine: false, allowToChangeInstallationDirectory: true, artifactName: "CanvasAnvil-Setup.${ext}" },
   },
 });
 
-console.log(`\nInstaller: ${path.join(out, "out", "CanvasAnvil-Setup.exe")}`);
+console.log(`\nInstaller: ${path.join(out, "out", "CanvasAnvil-Setup.exe")} (with latest.yml and the .blockmap, for updates)`);

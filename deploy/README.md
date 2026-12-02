@@ -114,7 +114,8 @@ It builds the web client (`dist/`), then `desktop/build.mjs` stages the Electron
 - Server log: `%APPDATA%\CanvasAnvil\server.log`.
 - It ships its own Python, separate from any installed one: floorplan upload, the delivery check and editable PPTX export work out of the box.
 - The delivery check uses the Edge every Windows has (or an installed Chrome). Editable export renders its page previews with PowerPoint, WPS Presentation or LibreOffice, in that order, and asks for one when none is installed.
-- On every `v*` tag GitHub Actions (`.github/workflows/release-desktop.yml`) builds the installer on Windows and attaches it to that tag's Release.
+- On every `v*` tag GitHub Actions (`.github/workflows/release-desktop.yml`) builds the installer on Windows and attaches it, with `latest.yml` and the `.blockmap`, to that tag's Release.
+- Automatic updates: on every launch the installed app checks the GitHub Releases for a newer version, downloads it in the background and offers to restart ("Later" installs it on the next quit); works and settings are kept. Pushing code alone ships no update: bump `version` in `package.json`, then push the matching `v*` tag.
 
 ## Environment Variables
 

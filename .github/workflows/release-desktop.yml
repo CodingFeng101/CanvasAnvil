@@ -4,6 +4,7 @@ name: Release Windows desktop app
 # `npm run desktop:build` and attach it to that tag's GitHub Release, creating the Release if needed.
 # The portal, Settings and README "download" links point at releases/latest/download/CanvasAnvil-Setup.exe,
 # so the installer keeps that name (no version) and is the Release's only installer.
+# latest.yml and the .blockmap are what installed apps read to update themselves (desktop/main.cjs).
 
 on:
   push:
@@ -51,12 +52,13 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          exe=build/desktop/out/CanvasAnvil-Setup.exe
-          test -f "$exe"
+          dir=build/desktop/out
+          files=("$dir/CanvasAnvil-Setup.exe" "$dir/CanvasAnvil-Setup.exe.blockmap" "$dir/latest.yml")
+          for f in "${files[@]}"; do test -f "$f"; done
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             gh release create "$TAG" --title "CanvasAnvil $TAG" --generate-notes
           fi
-          gh release upload "$TAG" "$exe" --clobber
+          gh release upload "$TAG" "${files[@]}" --clobber
           # Drop installers uploaded under an older name (e.g. CanvasAnvil-Setup-1.0.0.exe).
           gh release view "$TAG" --json assets -q '.assets[].name' | grep -E '^CanvasAnvil-Setup-.*\.exe$' | while read -r old; do
             gh release delete-asset "$TAG" "$old" -y

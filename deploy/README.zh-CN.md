@@ -114,7 +114,8 @@ npm run desktop:build
 - 服务日志：`%APPDATA%\CanvasAnvil\server.log`。
 - 自带 Python，和本机装的 Python 互不影响：上传户型图识别、交付检查、导出可编辑 PPT 都能直接用。
 - 交付检查用 Windows 自带的 Edge（或已装的 Chrome）。导出可编辑 PPT 的逐页预览依次用 PowerPoint、WPS 演示、LibreOffice，三者都没有时会提示安装其一。
-- 打 `v*` 标签时，GitHub Actions（`.github/workflows/release-desktop.yml`）会在 Windows 上打包，并把安装包挂到该标签的 Release 上。
+- 打 `v*` 标签时，GitHub Actions（`.github/workflows/release-desktop.yml`）会在 Windows 上打包，并把安装包、`latest.yml` 和 `.blockmap` 挂到该标签的 Release 上。
+- 自动更新：装好的桌面版每次启动会去 GitHub Release 查有没有新版本，有就在后台下载，下载完提示重启更新（选“稍后”则下次退出时安装），作品和设置都保留。只推代码不会推送更新：要先把 `package.json` 的 `version` 加一，再打对应的 `v*` 标签。
 
 ## 环境变量
 

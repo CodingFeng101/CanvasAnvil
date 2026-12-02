@@ -5,6 +5,10 @@
 // app folder as its working directory, because the routes resolve resources/ and skill/ from process.cwd().
 // The port is fixed: the page's works and settings live in the browser storage of its origin, so a new
 // port every launch would show an empty app.
+//
+// Updates: on launch the app asks the GitHub Releases of the repository for a newer latest.yml (written by
+// desktop/build.mjs, uploaded by .github/workflows/release-desktop.yml), downloads it in the background
+// and offers to restart; otherwise it installs on the next quit. Only a version bump + v* tag ships one.
 
 const { app, BrowserWindow, Menu, dialog, shell } = require("electron");
 const { spawn } = require("node:child_process");
@@ -12,6 +16,7 @@ const fs = require("node:fs");
 const http = require("node:http");
 const net = require("node:net");
 const path = require("node:path");
+const { autoUpdater } = require("electron-updater");
 
 const PORTS = [38001, 38002, 38003, 38004, 38005];
 const ROOT = __dirname;
@@ -111,6 +116,31 @@ function createWindow(port) {
   void win.loadURL(origin);
 }
 
+function checkForUpdates() {
+  if (!app.isPackaged) return;
+  autoUpdater.logger = { info() {}, warn() {}, debug() {}, error: (e) => console.error("[updater]", e) };
+  autoUpdater.autoInstallOnAppQuit = true;
+  autoUpdater.on("update-downloaded", async (info) => {
+    const zh = app.getLocale().startsWith("zh");
+    const { response } = await dialog.showMessageBox(win ?? undefined, {
+      type: "info",
+      title: "CanvasAnvil",
+      message: zh ? `新版本 ${info.version} 已下载` : `Version ${info.version} is ready`,
+      detail: zh ? "重启后完成更新，作品和设置都会保留。" : "Restart to finish updating. Your works and settings are kept.",
+      buttons: zh ? ["立即重启", "稍后"] : ["Restart now", "Later"],
+      defaultId: 0,
+      cancelId: 1,
+    });
+    if (response === 0) {
+      stopServer();
+      autoUpdater.quitAndInstall();
+    }
+  });
+  // Offline or GitHub unreachable: try again next launch.
+  autoUpdater.on("error", () => {});
+  void autoUpdater.checkForUpdates().catch(() => {});
+}
+
 function stopServer() {
   quitting = true;
   if (server && !server.killed) server.kill();
@@ -130,6 +160,7 @@ if (!app.requestSingleInstanceLock()) {
     Menu.setApplicationMenu(null);
     try {
       createWindow(await startServer());
+      checkForUpdates();
     } catch (error) {
       dialog.showErrorBox("CanvasAnvil", String(error && error.message ? error.message : error));
       stopServer();
