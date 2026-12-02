@@ -2,6 +2,13 @@
 
 Every change worth mentioning, newest first.
 
+## 2026-12-01 · v1.0.2
+
+### Fixed
+
+- **Desktop delivery check**: it showed as unavailable in the installed app (v1.0.0 and v1.0.1); it runs now.
+- **Reopen after updating**: "Restart now" installs silently and opens the new version.
+
 ## 2026-12-01 · v1.0.1
 
 ### New

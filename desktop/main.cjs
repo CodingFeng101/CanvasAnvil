@@ -133,7 +133,8 @@ function checkForUpdates() {
     });
     if (response === 0) {
       stopServer();
-      autoUpdater.quitAndInstall();
+      // Silent install, then start the new version.
+      autoUpdater.quitAndInstall(true, true);
     }
   });
   // Offline or GitHub unreachable: try again next launch.

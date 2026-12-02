@@ -168,6 +168,8 @@ await esbuild({
   entryPoints: ["qa.mjs", "browser.mjs"].map((file) => path.join(root, designerScripts, file)),
   outdir: path.join(stage, designerScripts),
   allowOverwrite: true,
+  // Keep the .mjs names, so the bundles replace the sources the server runs (esbuild would write qa.js).
+  outExtension: { ".js": ".mjs" },
   // ws's optional native speedups; it falls back to JavaScript without them.
   external: ["bufferutil", "utf-8-validate"],
 });
