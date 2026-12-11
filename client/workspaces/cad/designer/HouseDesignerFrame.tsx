@@ -32,6 +32,8 @@ type Props = { session: CadDesignSession; onFocus(): void; onFixIssue(issue: Des
 export function HouseDesignerFrame({ session, onFocus, onFixIssue, canRecognize = false, onUpload, hasPlan = false, canQa = false, qaRunning = false, onQa }: Props) {
   const language = useUiLanguage();
   const tr = (zh: string, en: string) => language === 'zh' ? zh : en;
+  const trRef = useRef(tr);
+  trRef.current = tr;
   const snapshot = useSyncExternalStore(session.subscribe, session.getSnapshot);
   const frameRef = useRef<HTMLIFrameElement>(null);
   const bridgeRef = useRef<DesignerBridge>();
@@ -123,7 +125,7 @@ export function HouseDesignerFrame({ session, onFocus, onFixIssue, canRecognize 
       detach();
       untheme();
       if (initialized) session.detachBridge(bridge);
-      else request.reject(new Error(tr('设计器加载已取消', 'Designer loading cancelled')));
+      else request.reject(new Error(trRef.current('设计器加载已取消', 'Designer loading cancelled')));
       if (bridgeRef.current === bridge) bridgeRef.current = undefined;
       delete (window as DesignerWindow).__CA_HPD_PRESET__;
     };

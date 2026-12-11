@@ -9,7 +9,7 @@ export default tseslint.config(
   // this every file gets linted once per live worktree.
   // Vendored builds are someone else's minified code; their inline
   // eslint-disable comments name plugins this project does not load.
-  { ignores: ['dist', 'build','.claude', 'public/vendor', 'public/drawio', 'skill/*/vendor', 'skill/*/assets', 'skill/cad-skill/scripts/lib'] },
+  { ignores: ['dist', 'build','.claude', 'public/vendor', 'public/drawio', 'skill/*/vendor', 'skill/*/assets', 'skill/cad-skill/scripts/lib', 'tools/video'] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ['**/*.{ts,tsx}'],

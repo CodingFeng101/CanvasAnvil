@@ -189,7 +189,6 @@ export function useQuotaManager(config: QuotaConfig): {
 
     // Show token limit toast
     const showTokenLimitToast = useCallback(
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
         (_used: number) => showLimitNotice(dailyTokenLimit),
         [showLimitNotice, dailyTokenLimit],
     )

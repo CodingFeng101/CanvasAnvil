@@ -130,7 +130,6 @@ export function PptCanvas({
   onIncomingEditHandled,
   creationRequest,
   onCreationHandled,
-  draftText = "",
   onTemplateChange,
   onActivityChange,
   command,
@@ -511,6 +510,7 @@ export function PptCanvas({
     inputs.beautify.useTemplate,
     inputs.beautify.failures,
     isPersistenceHydrated,
+    deckStore,
   ]);
 
   useEffect(() => {

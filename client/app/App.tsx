@@ -102,7 +102,6 @@ export default function App() {
     if (!isTutorialsHash()) return;
     clearHash();
     openTutorials();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // The inline script in index.html sets the class before first paint; this

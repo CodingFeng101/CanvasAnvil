@@ -130,7 +130,6 @@ export function ChatInput({
     status,
     onSubmit,
     onChange,
-    onClearChat,
     onStop,
     files = [],
     onFileChange = () => {},
