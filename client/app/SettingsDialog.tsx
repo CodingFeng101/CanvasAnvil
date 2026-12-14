@@ -118,7 +118,7 @@ function keyPageFor(baseUrl: string): string {
 const OPENAI_KEYS_LINK = "https://platform.openai.com/api-keys";
 
 const RECOMMENDED_PROVIDERS = [
-  { name: "DMXAPI", zh: "DMXAPI", url: "https://dmxapi.com/v1" },
+  { name: "DMXAPI", zh: "DMXAPI", url: "https://dmxapi.cn/v1" },
   { name: "Infistar", zh: "无限星河", url: "https://infistar.cc/v1" },
   { name: "88API", zh: "88API", url: "https://api.88api.net/v1" },
 ];

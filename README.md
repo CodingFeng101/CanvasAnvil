@@ -38,7 +38,7 @@ https://github.com/user-attachments/assets/bbb01650-569e-4823-8a8c-dd71fa8ed582
 <table>
   <tr>
     <td width="28%" align="center" valign="middle">
-      <a href="https://dmxapi.com/"><img src="public/examples/readme-previews/sponsors/dmxapi.png" alt="DMXAPI — 一个 Key 用全球大模型" width="180" /></a>
+      <a href="https://dmxapi.cn/"><img src="public/examples/readme-previews/sponsors/dmxapi.png" alt="DMXAPI — 一个 Key 用全球大模型" width="180" /></a>
     </td>
     <td valign="middle">
       <strong>感谢 DMXAPI（大模型 API）赞助本项目！</strong><br />
