@@ -98,6 +98,7 @@ const REPO_URL = "https://github.com/CodingFeng101/CanvasAnvil";
 /** The desktop app's installer: always the newest release, so a new build needs no change here. */
 const DESKTOP_DOWNLOAD_URL = `${REPO_URL}/releases/latest/download/CanvasAnvil-Setup.exe`;
 const MINERU_LINK = "https://mineru.net/";
+const OPENAI_KEYS_LINK = "https://platform.openai.com/api-keys";
 
 /** Where to get a key for the endpoint in Base URL; an unknown endpoint gets OpenAI's page. */
 const KEY_PAGES: Array<[RegExp, string]> = [
@@ -110,17 +111,20 @@ const KEY_PAGES: Array<[RegExp, string]> = [
   [/openrouter\.ai/, "https://openrouter.ai/settings/keys"],
   [/anthropic\.com/, "https://console.anthropic.com/settings/keys"],
   [/googleapis\.com|generativelanguage/, "https://aistudio.google.com/apikey"],
+  [/dmxapi\.cn/, "https://dmxapi.cn/"],
+  [/infistar\.cc/, "https://www.infistar.cc/register?aff=CANVASANVIL&ref_source=link"],
+  [/88api\.net/, "https://88api.net/sign-up?aff=BRxp"],
 ];
 function keyPageFor(baseUrl: string): string {
   const url = (baseUrl || "").toLowerCase();
-  return KEY_PAGES.find(([re]) => re.test(url))?.[1] ?? "https://platform.openai.com/api-keys";
+  return KEY_PAGES.find(([re]) => re.test(url))?.[1] ?? OPENAI_KEYS_LINK;
 }
-const OPENAI_KEYS_LINK = "https://platform.openai.com/api-keys";
 
 const RECOMMENDED_PROVIDERS = [
   { name: "DMXAPI", zh: "DMXAPI", url: "https://dmxapi.cn/v1" },
   { name: "Infistar", zh: "无限星河", url: "https://infistar.cc/v1" },
   { name: "88API", zh: "88API", url: "https://api.88api.net/v1" },
+  { name: "Custom", zh: "自定义", url: "" },
 ];
 
 type SectionId = SettingsSection;
@@ -721,8 +725,8 @@ function SettingsPanel({ initial, focus, onClose }: { initial: SectionId; focus?
               <button
                 key={provider.url}
                 type="button"
-                title={provider.url}
-                aria-pressed={config[f.baseUrl] === provider.url}
+                title={provider.url || (zh ? "清空地址后填写自己的 Base URL" : "Clear the field and enter your own Base URL")}
+                aria-pressed={provider.url ? config[f.baseUrl] === provider.url : !RECOMMENDED_PROVIDERS.some((item) => item.url && item.url === config[f.baseUrl])}
                 className="rounded-lg border border-border px-2.5 py-1 hover:bg-foreground/[0.05] aria-pressed:border-foreground/30 aria-pressed:bg-foreground/[0.08]"
                 onClick={() => setBaseUrl(provider.url)}
               >
