@@ -78,7 +78,12 @@ https://github.com/user-attachments/assets/bbb01650-569e-4823-8a8c-dd71fa8ed582
       <a href="https://mozhenzhen.com/go/canvasanvil"><img src="public/examples/readme-previews/sponsors/mozhenzhen.png" alt="模真真 Mozhenzhen" width="180" /></a>
     </td>
     <td valign="middle">
-      <strong>模真真 Mozhenzhen</strong>：买 AI 别花冤枉钱！比价、验真、查降智免费查，Stop overpaying for AI — compare prices &amp; verify models free at <a href="https://mozhenzhen.com/go/canvasanvil">https://mozhenzhen.com/go/canvasanvil</a>
+      <strong>🐼 Partner Pick · 合作推荐：买 AI 别花冤枉钱！花钱前先查【模真真 Mozhenzhen】</strong> / Stop overpaying for AI — check Mozhenzhen <a href="https://mozhenzhen.com/go/canvasanvil">before you buy</a>:<br />
+      🏷️ 【比价 Price Check】2000+ 模型 · 35 万+ 渠道同台比价 / Compare official plans, API relays &amp; pay-as-you-go rates side-by-side<br />
+      🛡️ 【验真 Verification】5000+ 中转站 · 10 万份报告查假模型与降智 / Audit model authenticity &amp; real developer reviews<br />
+      🧭 【买号/充值导航 Accounts】1200+ 号商 · 2 万+ 商品看清价格与质保 / Upfront pricing, delivery speed &amp; warranty<br />
+      🎁 【羊毛 Free Perks】每天更新免费额度与公益站合集 / Daily updated free API credits &amp; promos<br />
+      ⭐ 全部免费 · 不卖任何 AI 服务，排名只看数据 / Always Free &amp; Data-Driven <a href="https://mozhenzhen.com/go/canvasanvil">👉</a>
     </td>
   </tr>
 </table>
