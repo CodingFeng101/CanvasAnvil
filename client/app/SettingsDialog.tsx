@@ -1124,7 +1124,7 @@ function SettingsPanel({ initial, focus, onClose }: { initial: SectionId; focus?
       title: zh ? "还没有 API Key？" : "No API key yet?",
       desc: zh ? "可以去 OpenAI 或任意兼容服务商申请。" : "Get one from OpenAI or any compatible provider.",
       control: (
-        <a href={OPENAI_KEYS_LINK} target="_blank" rel="noreferrer" className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-foreground/[0.06] px-3 text-[13px] text-foreground hover:bg-foreground/[0.1]">
+        <a href={keyPageFor(config.textBaseUrl)} target="_blank" rel="noreferrer" className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-foreground/[0.06] px-3 text-[13px] text-foreground hover:bg-foreground/[0.1]">
           {zh ? "去申请" : "Get a key"}
           <ExternalLink className="size-3.5" />
         </a>
