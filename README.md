@@ -20,6 +20,7 @@
   <a href="#video-tutorial">Video Tutorial</a> |
   <a href="#skills">Skills</a> |
   <a href="#quick-start">Quick Start</a> |
+  <a href="#sponsors">Sponsors</a> |
   <a href="#recent-updates">Recent Updates</a> |
   <a href="README.zh-CN.md">Chinese</a>
 </p>
@@ -31,6 +32,56 @@ https://github.com/user-attachments/assets/bbb01650-569e-4823-8a8c-dd71fa8ed582
 </p>
 
 > CanvasAnvil brings diagramming, interior design, presentation production and free-form image work into one workspace, in Chinese or English.
+
+## Sponsors
+
+<table>
+  <tr>
+    <td width="28%" align="center" valign="middle">
+      <a href="https://dmxapi.com/"><img src="public/examples/readme-previews/sponsors/dmxapi.png" alt="DMXAPI — One key for AI models worldwide" width="180" /></a>
+    </td>
+    <td valign="middle">
+      <strong>Thank you to DMXAPI for sponsoring CanvasAnvil!</strong><br />
+      DMXAPI gives over 1,000 business customers access to AI models worldwide through a single API key.<br />
+      Same-day invoicing upon top-up · No concurrency limits · Top-ups from CNY 1 · 24/7 online technical support<br />
+      32% off GPT, Claude, and Gemini, and 20–50% off Chinese models.
+    </td>
+  </tr>
+  <tr>
+    <td width="28%" align="center" valign="middle">
+      <a href="https://www.infistar.cc/register?aff=CANVASANVIL&amp;ref_source=link"><img src="public/examples/readme-previews/sponsors/infistar.png" alt="CanvasAnvil × Infistar AI sign-up offer" width="180" /></a>
+    </td>
+    <td valign="middle">
+      <strong>CanvasAnvil × Infistar AI</strong> — Access Claude, GPT, Gemini, Grok, DeepSeek and more with one key at a fraction of the list price.<br />
+      💥 Save up to 99% on the same models, paying as little as 1% of the list price.<br />
+      ✅ Get 100% authentic models through official channels. Verify each model with no downgrades or substitutions.<br />
+      ⚡ Over 1,000 redundant routes switch automatically when one fails, reducing errors.<br />
+      🧩 One key covers text, images and video across 200+ models from 16 brands.<br />
+      🏆 Recommended by 100+ leading open-source projects, including projects with over 100,000 GitHub stars.<br />
+      🎯 Generate flowcharts, architecture diagrams, slide decks and floor plans across canvases at once while saving credits.<br />
+      🎁 Exclusive to CanvasAnvil users — <a href="https://www.infistar.cc/register?aff=CANVASANVIL&amp;ref_source=link"><strong>Sign up here to get ¥5 in credit</strong></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="28%" align="center" valign="middle">
+      <a href="https://88api.net/sign-up?aff=BRxp"><img src="public/examples/readme-previews/sponsors/88api.jpg" alt="88API" width="180" /></a>
+    </td>
+    <td valign="middle">
+      <strong>Thank you to 88API, a token aggregation platform, for sponsoring this project!</strong><br />
+      Operated by a Hong Kong company, 88API gives developers, creators and AI app users access to text, image, speech and video models through one API. It supports AI coding, translation, content creation, voiceovers, image generation and video generation.<br />
+      You can add and switch providers in CC Switch. 88API accepts major international payment methods, provides invoices and offers enterprise-grade reliability.<br />
+      <a href="https://88api.net/sign-up?aff=BRxp">Sign up through this link for exclusive bonus credits!</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="28%" align="center" valign="middle">
+      <a href="https://mozhenzhen.com/go/canvasanvil"><img src="public/examples/readme-previews/sponsors/mozhenzhen.png" alt="模真真 Mozhenzhen" width="180" /></a>
+    </td>
+    <td valign="middle">
+      <strong>模真真 Mozhenzhen</strong>：买 AI 别花冤枉钱！比价、验真、查降智免费查，Stop overpaying for AI — compare prices &amp; verify models free at <a href="https://mozhenzhen.com/go/canvasanvil">https://mozhenzhen.com/go/canvasanvil</a>
+    </td>
+  </tr>
+</table>
 
 ## 🔷 Diagram Canvas
 

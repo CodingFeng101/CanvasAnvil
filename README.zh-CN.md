@@ -20,6 +20,7 @@
   <a href="#视频教程">视频教程</a> |
   <a href="#skills">Skills</a> |
   <a href="#快速开始">快速开始</a> |
+  <a href="#赞助商">赞助商</a> |
   <a href="#最近更新">最近更新</a> |
   <a href="README.md">English</a>
 </p>
@@ -31,6 +32,56 @@ https://github.com/user-attachments/assets/bbb01650-569e-4823-8a8c-dd71fa8ed582
 </p>
 
 > CanvasAnvil 把图表、室内设计、PPT 制作和自由的图片创作整合在一个工作区里，界面支持中英文。
+
+## 赞助商
+
+<table>
+  <tr>
+    <td width="28%" align="center" valign="middle">
+      <a href="https://dmxapi.com/"><img src="public/examples/readme-previews/sponsors/dmxapi.png" alt="DMXAPI — 一个 Key 用全球大模型" width="180" /></a>
+    </td>
+    <td valign="middle">
+      <strong>感谢 DMXAPI（大模型 API）赞助本项目！</strong><br />
+      DMXAPI 一个 Key 用全球大模型，为 1000 多家企业用户提供全球大模型 API 服务。<br />
+      充值即开票 · 当天开票 · 并发不限制 · 1 元起充 · 7×24 在线技术辅导<br />
+      GPT / Claude / Gemini 全部 6.8 折，国内模型 5～8 折。
+    </td>
+  </tr>
+  <tr>
+    <td width="28%" align="center" valign="middle">
+      <a href="https://www.infistar.cc/register?aff=CANVASANVIL&amp;ref_source=link"><img src="public/examples/readme-previews/sponsors/infistar.png" alt="CanvasAnvil × Infistar 无限星河 AI 专属注册优惠" width="180" /></a>
+    </td>
+    <td valign="middle">
+      <strong>CanvasAnvil × Infistar 无限星河 AI</strong>｜Claude、GPT、Gemini、Grok、DeepSeek 等全家桶，一个 Key，官方价的零头。<br />
+      💥 低至官方 0.1 折，省 99%：同样的模型，只花官方价的零头<br />
+      ✅ 官方渠道，100% 官方纯血模型：不降智、不掺水，每个模型都能验真<br />
+      ⚡ 上千线路安全冗余自动切换：一条线出问题马上换下一条，不再总是报错<br />
+      🧩 200+ 个模型、16 个品牌：文本、图片、视频一个 Key 全搞定<br />
+      🏆 100+ 顶级开源项目都在推荐，最高 10 万+ Star<br />
+      🎯 流程图、架构图、PPT 和平面图多画布同时生成，不再心疼模型额度<br />
+      🎁 CanvasAnvil 用户专属：<a href="https://www.infistar.cc/register?aff=CANVASANVIL&amp;ref_source=link"><strong>通过专属链接注册直接送 ¥5</strong></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="28%" align="center" valign="middle">
+      <a href="https://88api.net/sign-up?aff=BRxp"><img src="public/examples/readme-previews/sponsors/88api.jpg" alt="88API" width="180" /></a>
+    </td>
+    <td valign="middle">
+      <strong>感谢 88API Token聚合平台赞助了本项目！</strong><br />
+      88API 是一家由香港企业运营并且主要面向开发者、创作者与 AI 应用用户的一站式多模型 API 平台，通过统一接口接入文本、图片、语音和视频模型，覆盖 AI 编程、智能翻译、内容创作、配音、图像生成、视频生成等常见工作流。<br />
+      可在 CC Switch 中完成 Provider 添加并切换，支持国际主流付款方式，可提供发票，提供企业级稳定服务。<br />
+      <a href="https://88api.net/sign-up?aff=BRxp">通过此链接注册可以获取专属赠送额度！</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="28%" align="center" valign="middle">
+      <a href="https://mozhenzhen.com/go/canvasanvil"><img src="public/examples/readme-previews/sponsors/mozhenzhen.png" alt="模真真 Mozhenzhen" width="180" /></a>
+    </td>
+    <td valign="middle">
+      <strong>模真真 Mozhenzhen</strong>：买 AI 别花冤枉钱！比价、验真、查降智免费查，Stop overpaying for AI — compare prices &amp; verify models free at <a href="https://mozhenzhen.com/go/canvasanvil">https://mozhenzhen.com/go/canvasanvil</a>
+    </td>
+  </tr>
+</table>
 
 ## 🔷 图表绘制画布
 

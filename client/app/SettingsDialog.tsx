@@ -117,6 +117,12 @@ function keyPageFor(baseUrl: string): string {
 }
 const OPENAI_KEYS_LINK = "https://platform.openai.com/api-keys";
 
+const RECOMMENDED_PROVIDERS = [
+  { name: "DMXAPI", zh: "DMXAPI", url: "https://www.dmxapi.cn/v1" },
+  { name: "Infistar", zh: "无限星河", url: "https://infistar.cc/v1" },
+  { name: "88API", zh: "88API", url: "https://api.88api.net/v1" },
+];
+
 type SectionId = SettingsSection;
 
 const CHIME_LABEL: Record<ChimeKind, [string, string]> = {
@@ -677,6 +683,7 @@ function SettingsPanel({ initial, focus, onClose }: { initial: SectionId; focus?
 
   const channelRows = (channel: ChannelKey, name: string, desc: string, modelHint: string): RowSpec[] => {
     const f = CHANNEL_FIELDS[channel];
+    const setBaseUrl = (url: string) => patchConfig({ [f.baseUrl]: url });
     // One channel is one block: its models, base URL and key together, no rules between them.
     const group: RowGroup = {
       id: channel,
@@ -706,8 +713,25 @@ function SettingsPanel({ initial, focus, onClose }: { initial: SectionId; focus?
         id: `${channel}-base`,
         title: "Base URL",
         desc: zh ? "任何 OpenAI 兼容端点都可以。" : "Any OpenAI-compatible endpoint.",
-        control: <TextField label="Base URL" value={config[f.baseUrl]} onChange={(v) => patchConfig({ [f.baseUrl]: v } as Partial<AIConfig>)} placeholder="https://api.openai.com/v1" />,
-        keywords: `endpoint url ${name}`,
+        control: <TextField label="Base URL" value={config[f.baseUrl]} onChange={setBaseUrl} placeholder="https://api.openai.com/v1" />,
+        below: (
+          <div className="flex flex-wrap items-center gap-2 text-[13px]">
+            <span className="text-muted-foreground">{zh ? "推荐供应商" : "Recommended providers"}</span>
+            {RECOMMENDED_PROVIDERS.map((provider) => (
+              <button
+                key={provider.url}
+                type="button"
+                title={provider.url}
+                aria-pressed={config[f.baseUrl] === provider.url}
+                className="rounded-lg border border-border px-2.5 py-1 hover:bg-foreground/[0.05] aria-pressed:border-foreground/30 aria-pressed:bg-foreground/[0.08]"
+                onClick={() => setBaseUrl(provider.url)}
+              >
+                {zh ? provider.zh : provider.name}
+              </button>
+            ))}
+          </div>
+        ),
+        keywords: `endpoint url provider 推荐供应商 DMXAPI Infistar 无限星河 88API ${name}`,
       },
       {
         section: "models",
@@ -1101,6 +1125,19 @@ function SettingsPanel({ initial, focus, onClose }: { initial: SectionId; focus?
           <ExternalLink className="size-3.5" />
         </a>
       ),
+    },
+    {
+      section: "models",
+      id: "model-verification",
+      title: zh ? "模真真" : "Mozhenzhen",
+      desc: zh ? "免费比价、验证模型真伪、检查模型降智。" : "Compare prices and check model authenticity and quality for free.",
+      control: (
+        <a href="https://mozhenzhen.com/go/canvasanvil" target="_blank" rel="noreferrer" className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-foreground/[0.06] px-3 text-[13px] text-foreground hover:bg-foreground/[0.1]">
+          {zh ? "模型打假" : "Verify models"}
+          <ExternalLink className="size-3.5" />
+        </a>
+      ),
+      keywords: "模型打假 模真真 Mozhenzhen verify models",
     },
     // Constraints
     ...(
