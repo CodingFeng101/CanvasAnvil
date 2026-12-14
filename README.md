@@ -1,7 +1,7 @@
 <h1 align="center">CanvasAnvil</h1>
 
 <p align="center">
-  <strong>AI-powered multi-canvas creation for diagrams, interior design, presentations and images.</strong>
+  <strong>面向图表绘制、室内设计、PPT 演示与图片创作的 AI 多画布平台。</strong>
 </p>
 
 <p align="center">
@@ -15,51 +15,51 @@
 </p>
 
 <p align="center">
-  <a href="#creative-canvases">Canvases</a> |
-  <a href="#ppt-canvas">PPT Showcase</a> |
-  <a href="#video-tutorial">Video Tutorial</a> |
+  <a href="#创作画布">创作画布</a> |
+  <a href="#ppt-演示画布">PPT 展示</a> |
+  <a href="#视频教程">视频教程</a> |
   <a href="#skills">Skills</a> |
-  <a href="#quick-start">Quick Start</a> |
-  <a href="#sponsors">Sponsors</a> |
-  <a href="#recent-updates">Recent Updates</a> |
-  <a href="README.zh-CN.md">Chinese</a>
+  <a href="#快速开始">快速开始</a> |
+  <a href="#赞助商">赞助商</a> |
+  <a href="#最近更新">最近更新</a> |
+  <a href="README.en.md">English</a>
 </p>
 
 https://github.com/user-attachments/assets/bbb01650-569e-4823-8a8c-dd71fa8ed582
 
 <p align="center">
-  <strong>⭐ If CanvasAnvil helps your workflow, please star the repo and fork it for your own canvas experiments.</strong>
+  <strong>⭐ 如果 CanvasAnvil 对你有帮助，欢迎给仓库点个 Star，也可以 Fork 一份继续扩展你自己的画布工作流。</strong>
 </p>
 
-> CanvasAnvil brings diagramming, interior design, presentation production and free-form image work into one workspace, in Chinese or English.
+> CanvasAnvil 把图表、室内设计、PPT 制作和自由的图片创作整合在一个工作区里，界面支持中英文。
 
-## Sponsors
+## 赞助商
 
 <table>
   <tr>
     <td width="28%" align="center" valign="middle">
-      <a href="https://dmxapi.com/"><img src="public/examples/readme-previews/sponsors/dmxapi.png" alt="DMXAPI — One key for AI models worldwide" width="180" /></a>
+      <a href="https://dmxapi.com/"><img src="public/examples/readme-previews/sponsors/dmxapi.png" alt="DMXAPI — 一个 Key 用全球大模型" width="180" /></a>
     </td>
     <td valign="middle">
-      <strong>Thank you to DMXAPI for sponsoring CanvasAnvil!</strong><br />
-      DMXAPI gives over 1,000 business customers access to AI models worldwide through a single API key.<br />
-      Same-day invoicing upon top-up · No concurrency limits · Top-ups from CNY 1 · 24/7 online technical support<br />
-      32% off GPT, Claude, and Gemini, and 20–50% off Chinese models.
+      <strong>感谢 DMXAPI（大模型 API）赞助本项目！</strong><br />
+      DMXAPI 一个 Key 用全球大模型，为 1000 多家企业用户提供全球大模型 API 服务。<br />
+      充值即开票 · 当天开票 · 并发不限制 · 1 元起充 · 7×24 在线技术辅导<br />
+      GPT / Claude / Gemini 全部 6.8 折，国内模型 5～8 折。
     </td>
   </tr>
   <tr>
     <td width="28%" align="center" valign="middle">
-      <a href="https://www.infistar.cc/register?aff=CANVASANVIL&amp;ref_source=link"><img src="public/examples/readme-previews/sponsors/infistar.png" alt="CanvasAnvil × Infistar AI sign-up offer" width="180" /></a>
+      <a href="https://www.infistar.cc/register?aff=CANVASANVIL&amp;ref_source=link"><img src="public/examples/readme-previews/sponsors/infistar.png" alt="CanvasAnvil × Infistar 无限星河 AI 专属注册优惠" width="180" /></a>
     </td>
     <td valign="middle">
-      <strong>CanvasAnvil × Infistar AI</strong> — Access Claude, GPT, Gemini, Grok, DeepSeek and more with one key at a fraction of the list price.<br />
-      💥 Save up to 99% on the same models, paying as little as 1% of the list price.<br />
-      ✅ Get 100% authentic models through official channels. Verify each model with no downgrades or substitutions.<br />
-      ⚡ Over 1,000 redundant routes switch automatically when one fails, reducing errors.<br />
-      🧩 One key covers text, images and video across 200+ models from 16 brands.<br />
-      🏆 Recommended by 100+ leading open-source projects, including projects with over 100,000 GitHub stars.<br />
-      🎯 Generate flowcharts, architecture diagrams, slide decks and floor plans across canvases at once while saving credits.<br />
-      🎁 Exclusive to CanvasAnvil users — <a href="https://www.infistar.cc/register?aff=CANVASANVIL&amp;ref_source=link"><strong>Sign up here to get ¥5 in credit</strong></a>
+      <strong>CanvasAnvil × Infistar 无限星河 AI</strong>｜Claude、GPT、Gemini、Grok、DeepSeek 等全家桶，一个 Key，官方价的零头。<br />
+      💥 低至官方 0.1 折，省 99%：同样的模型，只花官方价的零头<br />
+      ✅ 官方渠道，100% 官方纯血模型：不降智、不掺水，每个模型都能验真<br />
+      ⚡ 上千线路安全冗余自动切换：一条线出问题马上换下一条，不再总是报错<br />
+      🧩 200+ 个模型、16 个品牌：文本、图片、视频一个 Key 全搞定<br />
+      🏆 100+ 顶级开源项目都在推荐，最高 10 万+ Star<br />
+      🎯 流程图、架构图、PPT 和平面图多画布同时生成，不再心疼模型额度<br />
+      🎁 CanvasAnvil 用户专属：<a href="https://www.infistar.cc/register?aff=CANVASANVIL&amp;ref_source=link"><strong>通过专属链接注册直接送 ¥5</strong></a>
     </td>
   </tr>
   <tr>
@@ -67,10 +67,10 @@ https://github.com/user-attachments/assets/bbb01650-569e-4823-8a8c-dd71fa8ed582
       <a href="https://88api.net/sign-up?aff=BRxp"><img src="public/examples/readme-previews/sponsors/88api.jpg" alt="88API" width="180" /></a>
     </td>
     <td valign="middle">
-      <strong>Thank you to 88API, a token aggregation platform, for sponsoring this project!</strong><br />
-      Operated by a Hong Kong company, 88API gives developers, creators and AI app users access to text, image, speech and video models through one API. It supports AI coding, translation, content creation, voiceovers, image generation and video generation.<br />
-      You can add and switch providers in CC Switch. 88API accepts major international payment methods, provides invoices and offers enterprise-grade reliability.<br />
-      <a href="https://88api.net/sign-up?aff=BRxp">Sign up through this link for exclusive bonus credits!</a>
+      <strong>感谢 88API Token聚合平台赞助了本项目！</strong><br />
+      88API 是一家由香港企业运营并且主要面向开发者、创作者与 AI 应用用户的一站式多模型 API 平台，通过统一接口接入文本、图片、语音和视频模型，覆盖 AI 编程、智能翻译、内容创作、配音、图像生成、视频生成等常见工作流。<br />
+      可在 CC Switch 中完成 Provider 添加并切换，支持国际主流付款方式，可提供发票，提供企业级稳定服务。<br />
+      <a href="https://88api.net/sign-up?aff=BRxp">通过此链接注册可以获取专属赠送额度！</a>
     </td>
   </tr>
   <tr>
@@ -83,124 +83,126 @@ https://github.com/user-attachments/assets/bbb01650-569e-4823-8a8c-dd71fa8ed582
   </tr>
 </table>
 
-## 🔷 Diagram Canvas
+## 🔷 图表绘制画布
 
-Turn structured prompts into clear diagrams for research, systems, delivery plans, and teaching maps, then keep refining layout, labels, and node relationships in one place.
+将结构化提示快速转成清晰图表，适合学术框架、系统架构、实施路线和课程导图，并在同一画布中持续迭代布局、节点关系与说明文案。
 
-### Showcase
-
-<table>
-  <tr>
-    <td width="50%" align="center"><img src="public/examples/readme-previews/diagram/01.png" alt="Diagram example: academic research framework" width="100%" /><br/><strong>Academic Research Framework</strong></td>
-    <td width="50%" align="center"><img src="public/examples/readme-previews/diagram/02.png" alt="Diagram example: intelligent Q&A system architecture" width="100%" /><br/><strong>Intelligent Q&A System Architecture</strong></td>
-  </tr>
-  <tr>
-    <td width="50%" align="center"><img src="public/examples/readme-previews/diagram/03.png" alt="Diagram example: project implementation roadmap" width="100%" /><br/><strong>Project Implementation Roadmap</strong></td>
-    <td width="50%" align="center"><img src="public/examples/readme-previews/diagram/04.png" alt="Diagram example: course design mind map" width="100%" /><br/><strong>Course Design Mind Map</strong></td>
-  </tr>
-</table>
-
-## 🏠 Interior Design Canvas
-
-Describe the home you want, settle the plan with clickable decisions, and get an editable floorplan in a full house designer (2D, 3D, furniture, MEP, ceilings), checked and audited, with the quote, drawing set, DXF, colour plan and renders exported from it. You can also start from your own floorplan.
-
-### Showcase
+### 成品实例
 
 <table>
   <tr>
-    <td colspan="2" align="center"><a href="public/examples/readme-previews/cad/split-view.png"><img src="public/examples/readme-previews/cad/split-view.png" alt="2D + 3D Split View" width="100%" /></a><br/><strong>2D + 3D Split View</strong></td>
+    <td width="50%" align="center"><img src="public/examples/readme-previews/diagram/01.png" alt="图表示例：学术研究框架图" width="100%" /><br/><strong>学术研究框架图</strong></td>
+    <td width="50%" align="center"><img src="public/examples/readme-previews/diagram/02.png" alt="图表示例：智能问答系统架构图" width="100%" /><br/><strong>智能问答系统架构图</strong></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><a href="public/examples/readme-previews/cad/floorplan-furniture.png"><img src="public/examples/readme-previews/cad/floorplan-furniture.png" alt="Editable Floorplan & Furniture" width="100%" /></a><br/><strong>Editable Floorplan & Furniture</strong></td>
-    <td width="50%" align="center"><a href="public/examples/readme-previews/cad/walkthrough.png"><img src="public/examples/readme-previews/cad/walkthrough.png" alt="3D Walkthrough" width="100%" /></a><br/><strong>3D Walkthrough</strong></td>
-  </tr>
-  <tr>
-    <td width="50%" align="center"><a href="public/examples/readme-previews/cad/mep-routing.png"><img src="public/examples/readme-previews/cad/mep-routing.png" alt="MEP Layout & Routing" width="100%" /></a><br/><strong>MEP Layout & Routing</strong></td>
-    <td width="50%" align="center"><a href="public/examples/readme-previews/cad/ceiling-lighting.png"><img src="public/examples/readme-previews/cad/ceiling-lighting.png" alt="Ceiling & Lighting Plan" width="100%" /></a><br/><strong>Ceiling & Lighting Plan</strong></td>
-  </tr>
-  <tr>
-    <td width="50%" align="center"><a href="public/examples/readme-previews/cad/quantity-quote.png"><img src="public/examples/readme-previews/cad/quantity-quote.png" alt="Quantity Takeoff & Quote" width="100%" /></a><br/><strong>Quantity Takeoff & Quote</strong></td>
-    <td width="50%" align="center"><a href="public/examples/readme-previews/cad/drawing-exports.png"><img src="public/examples/readme-previews/cad/drawing-exports.png" alt="Construction Drawing Exports" width="100%" /></a><br/><strong>Construction Drawing Exports</strong></td>
+    <td width="50%" align="center"><img src="public/examples/readme-previews/diagram/03.png" alt="图表示例：项目实施路线图" width="100%" /><br/><strong>项目实施路线图</strong></td>
+    <td width="50%" align="center"><img src="public/examples/readme-previews/diagram/04.png" alt="图表示例：课程设计思维导图" width="100%" /><br/><strong>课程设计思维导图</strong></td>
   </tr>
 </table>
 
-<a id="ppt-canvas"></a>
+## 🏠 室内设计画布
 
-## 📑 PPT Canvas
+说出想要的家，用可点选的待定事项商量好方案，就能在完整的户型设计器（2D、3D、家具、水电、吊顶）里得到可编辑的户型，自动自检和水电审计，并从设计器导出报价单、施工图、DXF、彩平图和效果图。也可以从自己的原始户型图开始。
 
-Generate full presentations through a controlled pipeline: outline first, visual production second, then export as PDF or image-based PPT. The deck template sets the style and colour palette; each slide gets a layout of its own.
+### 成品实例
 
-### Showcase
+<table>
+  <tr>
+    <td colspan="2" align="center"><a href="public/examples/readme-previews/cad/split-view.png"><img src="public/examples/readme-previews/cad/split-view.png" alt="2D 平面与 3D 鸟瞰分屏" width="100%" /></a><br/><strong>2D 平面与 3D 鸟瞰分屏</strong></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="public/examples/readme-previews/cad/floorplan-furniture.png"><img src="public/examples/readme-previews/cad/floorplan-furniture.png" alt="可编辑户型与家具布置" width="100%" /></a><br/><strong>可编辑户型与家具布置</strong></td>
+    <td width="50%" align="center"><a href="public/examples/readme-previews/cad/walkthrough.png"><img src="public/examples/readme-previews/cad/walkthrough.png" alt="3D 室内漫游" width="100%" /></a><br/><strong>3D 室内漫游</strong></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="public/examples/readme-previews/cad/mep-routing.png"><img src="public/examples/readme-previews/cad/mep-routing.png" alt="水电点位与管线" width="100%" /></a><br/><strong>水电点位与管线</strong></td>
+    <td width="50%" align="center"><a href="public/examples/readme-previews/cad/ceiling-lighting.png"><img src="public/examples/readme-previews/cad/ceiling-lighting.png" alt="吊顶与灯位" width="100%" /></a><br/><strong>吊顶与灯位</strong></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="public/examples/readme-previews/cad/quantity-quote.png"><img src="public/examples/readme-previews/cad/quantity-quote.png" alt="工程量与报价" width="100%" /></a><br/><strong>工程量与报价</strong></td>
+    <td width="50%" align="center"><a href="public/examples/readme-previews/cad/drawing-exports.png"><img src="public/examples/readme-previews/cad/drawing-exports.png" alt="施工图与 DXF 导出" width="100%" /></a><br/><strong>施工图与 DXF 导出</strong></td>
+  </tr>
+</table>
+
+<a id="ppt-演示画布"></a>
+
+## 📑 PPT 演示画布
+
+通过“先大纲、后视觉”的方式生成完整演示文稿，并导出 PDF 或图片版 PPT。模板决定整套的风格与配色，每一页的版式按内容单独设计。
+
+### 成品实例
 
 <table>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="public/examples/readme-previews/ppt/ppt1.png" alt="AI content creation workflow deck preview" width="100%" />
-      <strong>AI Content Creation Workflow</strong>
+      <img src="public/examples/readme-previews/ppt/ppt1.png" alt="AI 时代的高效内容创作整套预览" width="100%" />
+      <strong>AI 时代的高效内容创作</strong>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="public/examples/readme-previews/ppt/ppt2.png" alt="Intelligent collaboration growth deck preview" width="100%" />
-      <strong>Intelligent Collaboration Growth</strong>
+      <img src="public/examples/readme-previews/ppt/ppt2.png" alt="智能协作驱动未来增长整套预览" width="100%" />
+      <strong>智能协作驱动未来增长</strong>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="public/examples/readme-previews/ppt/ppt3.png" alt="AI-driven business innovation deck preview" width="100%" />
-      <strong>AI-Driven Business Innovation</strong>
+      <img src="public/examples/readme-previews/ppt/ppt3.png" alt="AI 驱动业务创新整套预览" width="100%" />
+      <strong>AI 驱动业务创新</strong>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="public/examples/readme-previews/ppt/ppt4.png" alt="Low-carbon smart campus transformation deck preview" width="100%" />
-      <strong>Low-Carbon Smart Campus Transformation</strong>
+      <img src="public/examples/readme-previews/ppt/ppt4.png" alt="绿色低碳转型与智慧园区建设整套预览" width="100%" />
+      <strong>绿色低碳转型与智慧园区建设</strong>
     </td>
   </tr>
 </table>
 
-## 🖌️ Free Canvas
+## 🖌️ 自由画布
 
-A whiteboard for images: describe a picture in one sentence and it lands on the board. Circle what to change, write a note beside it, press the wand, and a new version appears next to the original. Every version is kept, and the version strip shows what each one changed and when.
+一块用来做图的白板：用一句话描述画面，图片就生成到画布上；在图上圈出要改的地方、旁边写上要求，点一下魔棒，修改后的新版本会出现在原图旁边。每个版本都会保留，版本条里能看到每一版改了什么、什么时候改的。
 
-### Showcase
+### 成品实例
 
 <table>
   <tr>
-    <td width="50%" align="center"><img src="public/examples/canvas/01.svg" alt="Free Canvas: an image from one sentence" width="100%" /><br/><strong>An Image from One Sentence</strong></td>
-    <td width="50%" align="center"><img src="public/examples/canvas/02.svg" alt="Free Canvas: marking up the image" width="100%" /><br/><strong>Mark It Up on the Board</strong></td>
+    <td width="50%" align="center"><img src="public/examples/canvas/01.svg" alt="自由画布：一句话生成图片" width="100%" /><br/><strong>一句话生成图片</strong></td>
+    <td width="50%" align="center"><img src="public/examples/canvas/02.svg" alt="自由画布：在图上圈画标注" width="100%" /><br/><strong>在图上圈画标注</strong></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><img src="public/examples/canvas/03.svg" alt="Free Canvas: a new version from the marks" width="100%" /><br/><strong>A New Version from the Marks</strong></td>
-    <td width="50%" align="center"><img src="public/examples/canvas/04.svg" alt="Free Canvas: comparing versions" width="100%" /><br/><strong>Compare the Versions</strong></td>
+    <td width="50%" align="center"><img src="public/examples/canvas/03.svg" alt="自由画布：按标注生成新版" width="100%" /><br/><strong>按标注生成新版</strong></td>
+    <td width="50%" align="center"><img src="public/examples/canvas/04.svg" alt="自由画布：版本对比" width="100%" /><br/><strong>版本对比</strong></td>
   </tr>
 </table>
 
-<a id="creative-canvases"></a>
+<a id="创作画布"></a>
 
-## 🎨 Creative Canvases
+## 🎨 创作画布
 
-| Workspace | Focus | Typical output |
+| 画布 | 核心能力 | 常见输出 |
 | --- | --- | --- |
-| `Diagram` | structured diagram generation and partial editing | flowcharts, architecture diagrams, logic diagrams |
-| `Interior Design` | interior planning, drawing coordination, and delivery packaging | concept boards, 2D drawings, render briefs, material lists |
-| `PPT` | structured presentation generation and export | presentations, pitch decks, report slides |
-| `Free Canvas` | text-to-image and edit-by-annotation on a whiteboard | posters, illustrations, revised versions of an image |
+| `图表绘制` | 结构化图表生成与局部编辑 | 流程图、架构图、逻辑图 |
+| `室内设计` | 室内方案规划、图纸协同与交付打包 | 概念板、二维图纸、渲染任务单、材料清单 |
+| `PPT 演示` | 结构化演示文稿生成与导出 | 演示文稿、汇报幻灯片、提案稿 |
+| `自由画布` | 白板上的文生图与按标注改图 | 海报、插画、同一张图的修改版本 |
 
-## 🌐 Online Access
+## 🌐 在线使用
 
-Current online access URL:
+当前在线访问地址：
 
-- 🔗 CanvasAnvil: [https://canvasanvil.codingfgd.asia](https://canvasanvil.codingfgd.asia)
+- 🔗 CanvasAnvil：[https://canvasanvil.codingfgd.asia](https://canvasanvil.codingfgd.asia)
 
-## Video Tutorial
+<a id="视频教程"></a>
 
-One walkthrough per canvas on Bilibili (narrated in Chinese). In the app, the **Tutorials** button at the top of the home page plays them in place.
+## 🎬 视频教程
+
+每个画布一段 B 站完整演示。在应用里，首页顶部的「教程」按钮可以直接播放。
 
 <table>
   <tr>
-    <td width="50%" align="center"><a href="https://www.bilibili.com/video/BV1wyxs66EEd"><img src="public/tutorials/diagram.jpg" alt="A whole architecture diagram from one sentence, and edits that touch only what you name" width="100%" /></a><br/><strong>🔷 Diagram</strong> · <a href="https://www.bilibili.com/video/BV1wyxs66EEd">A whole architecture diagram from one sentence, and edits that touch only what you name</a></td>
-    <td width="50%" align="center"><a href="https://www.bilibili.com/video/BV1ryxs6zEtN"><img src="public/tutorials/cad.jpg" alt="A full set of renovation drawings from one request, plus a 3D walkthrough" width="100%" /></a><br/><strong>🏠 Interior Design</strong> · <a href="https://www.bilibili.com/video/BV1ryxs6zEtN">A full set of renovation drawings from one request, plus a 3D walkthrough</a></td>
+    <td width="50%" align="center"><a href="https://www.bilibili.com/video/BV1wyxs66EEd"><img src="public/tutorials/diagram.jpg" alt="一句话画出整张架构图，改图只动你说的地方" width="100%" /></a><br/><strong>🔷 图表绘制</strong> · <a href="https://www.bilibili.com/video/BV1wyxs66EEd">一句话画出整张架构图，改图只动你说的地方</a></td>
+    <td width="50%" align="center"><a href="https://www.bilibili.com/video/BV1ryxs6zEtN"><img src="public/tutorials/cad.jpg" alt="一句需求出整套装修图纸，还能 3D 漫游" width="100%" /></a><br/><strong>🏠 室内设计</strong> · <a href="https://www.bilibili.com/video/BV1ryxs6zEtN">一句需求出整套装修图纸，还能 3D 漫游</a></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><a href="https://www.bilibili.com/video/BV1oGxs6hEf6"><img src="public/tutorials/ppt.jpg" alt="An 8-slide deck from one sentence, with 200+ templates to choose from" width="100%" /></a><br/><strong>📑 PPT</strong> · <a href="https://www.bilibili.com/video/BV1oGxs6hEf6">An 8-slide deck from one sentence, with 200+ templates to choose from</a></td>
-    <td width="50%" align="center"><a href="https://www.bilibili.com/video/BV17Gxs6aETm"><img src="public/tutorials/canvas.jpg" alt="Circle a spot and only that changes; the rest of the image stays put" width="100%" /></a><br/><strong>🖌️ Free Canvas</strong> · <a href="https://www.bilibili.com/video/BV17Gxs6aETm">Circle a spot and only that changes; the rest of the image stays put</a></td>
+    <td width="50%" align="center"><a href="https://www.bilibili.com/video/BV1oGxs6hEf6"><img src="public/tutorials/ppt.jpg" alt="一句话生成 8 页 PPT，200 多套模板随便挑" width="100%" /></a><br/><strong>📑 PPT 演示</strong> · <a href="https://www.bilibili.com/video/BV1oGxs6hEf6">一句话生成 8 页 PPT，200 多套模板随便挑</a></td>
+    <td width="50%" align="center"><a href="https://www.bilibili.com/video/BV17Gxs6aETm"><img src="public/tutorials/canvas.jpg" alt="圈哪里改哪里，AI 改图不动其他地方" width="100%" /></a><br/><strong>🖌️ 自由画布</strong> · <a href="https://www.bilibili.com/video/BV17Gxs6aETm">圈哪里改哪里，AI 改图不动其他地方</a></td>
   </tr>
 </table>
 
@@ -208,202 +210,202 @@ One walkthrough per canvas on Bilibili (narrated in Chinese). In the app, the **
 
 ## 🧰 Skills
 
-CanvasAnvil includes dedicated local skills for each canvas so workflows stay opinionated, repeatable, and easier to maintain.
+CanvasAnvil 为每个画布都提供了专用本地 skill，用来保证工作流稳定、输出一致，而不是把所有任务都塞进同一条通用提示链。
 
-- `diagram-skill` · Diagram generation and packaging
-  Opens the existing draw.io editor inside Codex. Chat-driven XML updates, manual edits and drawio/SVG/PNG exports synchronize through MCP. State lives under the project’s `diagram/` directory. The online draw.io editor requires network access.
-- `cad-skill` · Interior-delivery workflow
-  Opens the existing house designer inside Codex, with chat-driven designs, operations and spec patches, synchronized manual edits, checks and exports. State lives under `cad/`. The existing offline reconstruction and delivery scripts remain available.
-- `ppt-skill` · Full presentation production
-  The website's flow: a bundled template library, idea / outline / beautify modes, outline review with the user before anything is drawn, all slides drawn concurrently with retries, single-slide edits, and PDF, image PPTX or editable PPTX export. Prompts and templates are synced from the website with `node scripts/sync-ppt-skill.mjs`.
-- `canvas-skill` · Image creation on a local whiteboard
-  A native Codex canvas plugin reusing the website's Excalidraw board, annotation compositor, image placement and version strip. Give instructions directly in the Codex conversation. Codex captures selected images and annotations through MCP, then uses the host image tool and inserts results. Data lives in the project's `canvas/` directory.
-  Install straight from GitHub, no clone needed:
+- `diagram-skill` · 图表生成与打包
+  在 Codex 内打开现有 draw.io 编辑器，通过对话修改 XML，支持手动编辑同步和 drawio/SVG/PNG 导出，数据保存在项目的 `diagram/` 下。在线 draw.io 编辑器需要网络访问。
+- `cad-skill` · 室内设计交付流程
+  在 Codex 内打开现有户型设计器，通过对话生成方案、执行局部操作和 spec 补丁，支持手动修改同步、设计检查及导出，数据保存在 `cad/` 下。原有离线重建和完整交付脚本继续可用。
+- `ppt-skill` · 完整演示稿生产
+  和网站同一套流程：自带模板库，想法 / 大纲 / 美化三种模式，出图前先和用户审阅大纲，所有页面并发生成、失败自动重试，可单页修改，导出 PDF、图片版 PPTX 或可编辑 PPTX。提示词和模板用 `node scripts/sync-ppt-skill.mjs` 从网站同步。
+- `canvas-skill` · 本地白板图片创作
+  Codex 原生画布插件，复用网站的 Excalidraw 白板、标注合成、图片摆放和版本条。画布通过 MCP widget 打开，直接在 Codex 对话中提出生成与修改要求，由 Codex 读取选中图片及标注，调用宿主图片工具生成并回填。数据保存在当前项目的 `canvas/` 下。
+  直接从 GitHub 安装，不需要先克隆仓库：
 
   ```bash
   codex plugin marketplace add CodingFeng101/CanvasAnvil --ref main --sparse .agents/plugins --sparse skill/canvas-skill
   codex plugin add canvasanvil-canvas@canvasanvil
   ```
 
-  For Claude Code (in a terminal):
+  Claude Code（在终端里运行）：
 
   ```bash
   claude plugin marketplace add CodingFeng101/CanvasAnvil --sparse .claude-plugin skill/canvas-skill
   claude plugin install canvasanvil-canvas@canvasanvil
   ```
 
-  `--sparse` makes the host download only the marketplace file and the plugin folder, not the whole repository.
+  `--sparse` 让助手只下载插件市场文件和插件文件夹，不拉取整个仓库。
 
-  Then restart the host and invoke `$canvas-skill`, `$diagram-skill` or `$cad-skill` to open that canvas. `$ppt-skill` opens no editor: the assistant runs the deck flow itself (outline for your review, slides, export); fill `skills/ppt-skill/config/image-provider.json` in the installed plugin, or give its scripts a config path with `--config-file`. Node 20+ is required. The release includes the MCP and widget bundles with no runtime npm installation. If you installed earlier from the `canvasanvil-local` marketplace, add the marketplace again with the first command, since its name changed. You can also copy any `skill/<name>` folder into a project and use it on its own.
+  安装后重启宿主，调用 `$canvas-skill`、`$diagram-skill` 或 `$cad-skill` 打开对应画布。`$ppt-skill` 不弹编辑器，由助手自己走完做 PPT 的流程（先出大纲给你看，再出图、导出）；生图配置填在已安装插件的 `skills/ppt-skill/config/image-provider.json`，或者用 `--config-file` 给脚本指定配置文件。运行环境为 Node 20+，发布包包含 MCP 和 widget，无需安装 npm 依赖。以前从 `canvasanvil-local` 市场装过的，市场名已经改了，请用第一条命令重新添加一次市场。也可以把 `skill/<名称>` 文件夹直接拷到项目里单独使用。
 
-All skills use the host text model by default. Only image generation requires explicit provider configuration.
-Editable PPTX export uses the host model too: the agent rebuilds the slides step by step following `skill/ppt-skill/references/editable-pptx-workflow.md`, with the scripts in the skill's `editable/` folder; its previews use PowerPoint on Windows and LibreOffice elsewhere, plus the Python packages in `editable/requirements.txt`.
+所有 skill 默认使用宿主文本模型。只有生图能力需要单独配置图片生成供应商。
+可编辑 PPTX 导出同样用宿主模型：助手按 `skill/ppt-skill/references/editable-pptx-workflow.md` 逐步重建幻灯片，所需脚本都在 skill 的 `editable/` 目录里；预览在 Windows 上用 PowerPoint，其他系统用 LibreOffice，另外需要 Python 依赖（`editable/requirements.txt`）。
 
-<a id="quick-start"></a>
+<a id="快速开始"></a>
 
-## 🚀 Quick Start
+## 🚀 快速开始
 
-To skip the setup, download the [Windows desktop app](https://github.com/CodingFeng101/CanvasAnvil/releases/latest/download/CanvasAnvil-Setup.exe): install it and go; works and keys stay on your computer. The steps below run it from source.
+不想自己装环境，可以直接下载 [Windows 桌面版](https://github.com/CodingFeng101/CanvasAnvil/releases/latest/download/CanvasAnvil-Setup.exe)，装好就能用，作品和密钥只存在自己电脑上。下面是从源码运行的步骤。
 
-1. Install dependencies
+1. 安装依赖
 
 ```bash
 npm install
 ```
 
-The install also downloads draw.io (about 50 MB) into `public/drawio/`; the diagram canvas uses it first, so it opens offline. If the download fails the install still succeeds and the canvas uses the online draw.io; run `npm run drawio` to try again.
+安装时会顺带下载一份 draw.io（约 50MB）到 `public/drawio/`，图表画布优先用它，断网也能打开。下载失败不影响安装，画布会改用在线的 draw.io；之后可以运行 `npm run drawio` 重试。
 
-2. Start local development
+2. 启动本地开发
 
 ```bash
 npm run dev
 ```
 
-Default URL: `http://127.0.0.1:8001`
+默认访问地址：`http://127.0.0.1:8001`
 
-CanvasAnvil deploys as a single service. See [deploy/README.md](deploy/README.md) for detailed deployment configuration.
+CanvasAnvil 以单服务部署，详细配置见 [deploy/README.zh-CN.md](deploy/README.zh-CN.md)。
 
-3. Run type checks
+3. 运行类型检查
 
 ```bash
 npm run check
 ```
 
-4. Build for production
+4. 构建生产版本
 
 ```bash
 npm run build
 ```
 
-## 🧪 Common Commands
+## 🧪 常用命令
 
-- `npm run dev`: start the app on `8001`
-- `npm run check`: run TypeScript checks
-- `npm run lint`: run ESLint
-- `npm test`: run the test suite
-- `npm run build`: build the production bundle
+- `npm run dev`：在 `8001` 端口启动应用
+- `npm run check`：执行 TypeScript 检查
+- `npm run lint`：运行 ESLint
+- `npm test`：运行测试
+- `npm run build`：构建生产版本
 
-## 📝 Development Notes
+## 📝 开发说明
 
-- Every model call uses the OpenAI HTTP protocol. To use another vendor, point the base URL in Settings at their OpenAI-compatible endpoint — there is no provider list to pick from.
-- AI configuration is read from local app settings; the text and image channels are configured separately.
-- Local development depends on the API service for `/api/chat` and `/api/ppt-ai`.
-- After changing local API route wiring in `vite.config.ts`, restart the dev server.
-- `server/**` uses relative imports: `vite.config.ts` imports the dev middleware so `npm run dev` serves the API in-process, and Vite loads its own config through plain Node, which does not know the `@/` alias.
-- Set `PROMPT_LOG_DIR` to write assembled prompts to disk; it is off by default because the log contains the user's content.
+- 所有模型调用都走 OpenAI 的 HTTP 协议。想换厂商，只要在设置里把 Base URL 指向它的 OpenAI 兼容端点即可，没有厂商列表可选。
+- AI 配置读取本地应用设置；文本通道和生图通道分别配置。
+- 本地开发依赖 API 服务提供 `/api/chat` 和 `/api/ppt-ai`。
+- 修改 `vite.config.ts` 中的本地 API 路由后，需要重启开发服务。
+- `server/**` 使用相对路径导入：`vite.config.ts` 会 import 开发中间件（这样 `npm run dev` 一条命令就带 API），而 Vite 用纯 Node 加载自己的配置文件，不认 `@/` 别名。
+- 设置 `PROMPT_LOG_DIR` 可把拼装好的提示词写入磁盘；默认关闭，因为日志里含有用户内容。
 
-## 📚 Docs
+## 📚 文档
 
-- Architecture overview: [docs/architecture.md](docs/architecture.md)
-- Deployment guide: [deploy/README.md](deploy/README.md)
+- 架构说明：[docs/architecture.md](docs/architecture.md)
+- 部署说明：[deploy/README.md](deploy/README.md)
 
-## 🧭 Future plans
+## 🧭 未来计划
 
-| Plan | Description |
+| 计划 | 说明 |
 | --- | --- |
-| 🎬 PPT to narrated video | Voice each slide from its speaker notes, switch visuals with the narration, export as a video with subtitles |
-| 🧠 Design memory | Learn your preferences during the conversation, such as what you say outright or keep changing, and apply them to later works; you can review and delete what it remembers |
-| 🔗 Smoother cross-canvas flow | Make referencing and passing work between the four canvases feel natural, with fewer steps |
-| 🖥️ Desktop app polish | Make the Windows desktop app more stable and easier to use |
+| 🎬 PPT 一键变讲解视频 | 用每页讲稿自动配音，画面跟着讲解切换，导出带字幕的视频 |
+| 🧠 设计记忆 | 在对话中理解你的偏好，比如你明确说出的要求、反复做的修改，记住后用在之后的作品里，记住的内容可以查看和删除 |
+| 🔗 画布衔接更顺畅 | 让四个画布之间的引用和来回传递更自然，减少多余的步骤 |
+| 🖥️ 完善桌面端 | 让 Windows 桌面版更稳定、更好用 |
 
-<a id="recent-updates"></a>
+<a id="最近更新"></a>
 
-## 🗓️ Recent updates
+## 🗓️ 最近更新
 
 ### 2026-11-22
 
-**✨ New**
+**✨ 新增**
 
-- Works reference each other: PPT takes diagrams, free-drawing pictures and interior designs; the free canvas takes slides and diagrams.
-- You pick the diagram layout: each arrangement shows its score, and Confirm makes later edits build on it.
-- PPT asks first when it gets only a PDF: a new deck, or a page-by-page restyle. Exported PPTX files carry speaker notes.
-- Settings gain concurrency controls (slides drawn at once, file pieces summarized at once) and a Windows desktop download.
-- A pencil traces diagrams and floor plans as they stream; three pen sketches take turns while pictures generate.
+- 作品互相引用：PPT 可引用图表、自由绘制和室内设计；自由绘制可引用 PPT 和图表。
+- 图表排版由你挑：每种排版给出分数，点「确定」后在这张图上继续改。
+- PPT 只收到 PDF 时先问你：做新 PPT，还是逐页美化。导出的 PPTX 带演讲备注。
+- 设置里可调并发数（PPT 同时生成几页、读长文件同时摘要几段），并加了 Windows 桌面版下载。
+- 生成时用铅笔描出图表和户型，生成图片时轮流播三段钢笔速写。
 
-**🛠️ Fixed**
+**🛠️ 修复**
 
-- Interior auto-repair fixes errors and accepts warnings, shrinking a piece that cannot move; furniture appears piece by piece.
-- Diagram attachment tiles, what copy takes, files read twice; a duplicated shortcut row in Settings.
+- 室内设计自动修复只修错误、接受警告，挪不开的家具会稍微缩小；家具生成时一件件出现。
+- 图表附件样式、复制内容和重复读取文件的问题；设置里重复的快捷键行。
 
 ### 2026-11-20
 
-**✨ New**
+**✨ 新增**
 
-- **A new home page and a detail page for each canvas**: a long, quiet page in a warm, literary style, with real screenshots of each canvas and the prompts that made them. "Start creating" carries a prompt typed on the home page into the canvas.
-- **Workspaces laid out like Claude**: a sidebar with New work, Search (`Ctrl K`), My works, the four canvases and recent works (pin, rename, delete). A new work opens on a greeting with three example cards, each a request this canvas really ran, shown with what it made; click one to send it.
-- **Saved automatically**: every work is kept as you go, with no Save button. "New work" starts a fresh one and the old one stays in My works, so the clear-chat button and its setting are gone.
-- **Built-in docs** (`#/docs`): 22 pages in Chinese and English covering getting started, each canvas, My works, Settings, skills, development, the FAQ and the changelog, plus a "How it works" group that explains the algorithms and why each was chosen (diagram layout correction, the generate-check-revise loop, the interior layout engine, the PPT pipeline, canvas edits, how works are stored). Search, an outline of the page, and copy buttons on code blocks.
-- **More in Settings**:
-  - **Usage stats**: a year heatmap; daily, monthly, hourly and weekday charts; generation time, models, images, works and tokens. Token counts are the provider's real usage, shown per turn and counted per canvas.
-  - **Skills & plugins**: one-click install on localhost, `npx` and `git` commands, and zip downloads.
-  - **Also new**: more completion chimes, storage used per canvas, and Memory (the global rules), Videos, Docs and About pages.
-- **Claude Code plugin**: `.claude-plugin` manifests alongside the Codex ones, so the canvas skill installs in Claude Code too.
+- **新的首页和每个画布的详情页**：长页面，安静、温暖的文艺风格，放的是各画布的真实截图和对应的提示词。在首页写下的话，点「开始创作」会带进画布。
+- **工作区改成 Claude 的样子**：左侧栏有新建作品、搜索（`Ctrl K`）、我的作品、四个画布和最近作品（可置顶、改名、删除）。新作品打开是一句问候和三张例子卡片，每张都是这个画布真实跑过的需求和它的结果，点一下就发出去。
+- **自动保存**：作品边做边存，不再有「保存」按钮。「新建作品」开一份新的，旧的留在「我的作品」里，所以清空对话按钮和它的设置都去掉了。
+- **内置文档**（`#/docs`）：中英文各 22 页，包括快速开始、各画布、我的作品、设置、技能、开发和常见问题、更新日志，还有一组「原理」，讲算法和为什么这样选（图表布局矫正、生成—检查—修改循环、户型排布引擎、PPT 流水线、画布修改、作品怎么存）。带搜索、本页目录和代码复制按钮。
+- **设置里新增**：
+  - **使用统计**：年度热力图，按天、月、小时、星期的图表，生成耗时、模型、图片、作品和 token。token 用的是服务商返回的真实用量，每轮显示，按画布累计。
+  - **技能与插件**：本机一键安装、`npx` 和 `git` 命令、zip 下载。
+  - **其他**：更多完成提示音、各画布占用的存储，以及记忆（全局规则）、视频、文档和关于页。
+- **Claude Code 插件**：在 Codex 的清单旁边加了 `.claude-plugin` 清单，canvas 技能在 Claude Code 里也能装。
 
-**⚡ Improvements**
+**⚡ 改进**
 
-- The interface language follows the browser on the first visit; the only switch is in Settings.
-- Empty states, the sidebar and the About page read in a calmer voice, with small hand-drawn ornaments where they fit. Chinese is never set in slanted fake italics.
-- Deep thinking shows file reading, reference images and the sketch as steps; the Interior Design 2D plan follows dark mode; the PPT canvas gets a slide rail and a slideshow.
+- 第一次打开时界面语言跟随浏览器，切换只在设置里。
+- 空状态、侧边栏和关于页的文字更安静，合适的地方加了手绘小图案。中文不再用浏览器硬掰出来的假斜体。
+- 深度思考把读文件、参考图和草图显示为步骤；室内设计的 2D 平面跟随深色模式；PPT 画布加了页面缩略栏和放映。
 
-**🐛 Fixes**
+**🐛 修复**
 
-- PPT: the start screen shows again how it reads your input ("a topic" / "an outline" / "a file to restyle") and the chosen style, and the reading can be switched with one click.
-- Clicking "No model set" under the input now opens Settings → Models on narrow windows too.
-- "Start creating" on the home page no longer overshoots to the footer while images below are still loading.
-- Docs headings with the same name (the changelog's "New" under each date) get their own anchors.
+- PPT：开始页重新显示把输入读成了什么（一句主题 / 一份提纲 / 旧文件换风格）和选中的风格，读错了可以一键切换。
+- 窗口较窄时，点输入框下面的「未配置模型」也能打开设置 → 模型。
+- 首页点「开始创作」时，下面的图片还在加载也不会再滚过头到页脚。
+- 文档里同名的标题（更新日志每个日期下的「新增」）各有自己的锚点。
 
-**📌 Notes**
+**📌 说明**
 
-- Removed: the old tutorials page (videos now live in Settings → Videos), the Save button and save dialogs, the clear-chat button and "Confirm before clearing".
+- 去掉了：旧的教程页（视频改在设置 → 视频里）、保存按钮和保存对话框、清空对话按钮和「清空对话前确认」。
 
 ### 2026-11-18
 
-**✨ New**
+**✨ 新增**
 
-- **My works: keep several works per canvas**
-  - A new **My works** button in the header lists everything you have saved, with tabs for All / Diagram / Interior Design / PPT / Free Canvas. Open, rename, duplicate or delete; opening a work of another canvas switches to it.
-  - Every canvas gets a **Save** button in the toolbar under its chat input. Name the work the first time and it appears in My works.
-  - **Saved when you press Save**: what is on the canvas is still kept in the browser all the time, so a reload loses nothing, but the version in My works changes only when you press Save. After further edits the Save button shows a dot.
-  - Leaving a work with unsaved changes asks Save / Don't save / Cancel; Don't save takes it back to the last saved version. A draft that was never saved is simply dropped.
-  - Clearing the chat keeps a saved work in My works and opens a new blank one.
-  - What you had before upgrading becomes your first work; the old data is left in place.
+- **我的作品：每个画布都能存多份作品**
+  - 顶部新增「我的作品」，按 全部 / 图表 / 室内设计 / PPT / 自由画布 分类列出所有保存过的作品，可以打开、改名、复制、删除；从这里打开别的画布的作品会直接切过去。
+  - 每个画布对话框下方的工具行新增「保存」按钮。第一次保存时起个名字，作品就会出现在「我的作品」里。
+  - **点了保存才更新**：画布里正在做的内容随时自动存在浏览器里，刷新不会丢；但「我的作品」里的版本只有点保存才会更新。保存后再修改，保存按钮上会出现小圆点。
+  - 离开有未保存修改的作品时会询问「保存 / 不保存 / 取消」，选「不保存」会回到上次保存的样子；没保存过的草稿，不保存就直接丢弃。
+  - 清空对话时，已保存的作品仍留在「我的作品」里，画布换成一份新的空白作品。
+  - 升级前已有的内容会自动成为第一件作品，原来的数据保留不动。
 
-**⚡ Improvements**
+**⚡ 改进**
 
-- **The Diagram canvas keeps its chat and diagram in IndexedDB**, so long chats no longer fail to save when localStorage is full. Old data is copied over on first open and kept; replies being generated are saved every 3 seconds.
-- **draw.io falls back to a mirror**: if the default address has not loaded in 8 seconds, the GitHub Pages mirror is used; if neither loads, a message with a Retry button appears. A draw.io address you configured yourself is used on its own.
-- **No clone needed to install the plugin**: the README now adds the marketplace straight from GitHub (`codex plugin marketplace add CodingFeng101/CanvasAnvil`). The marketplace is renamed `canvasanvil`; if you added it as `canvasanvil-local`, add it again.
+- **图表画布的对话和图表改存到 IndexedDB**：长对话不会再因为 localStorage 容量满了而保存失败；旧数据第一次打开时自动搬过去，原来的数据保留不动；生成过程中每 3 秒保存一次。
+- **draw.io 加载不出来时自动换备用地址**：默认地址 8 秒内没加载好，会改用 GitHub Pages 上的镜像；两个都加载不了时显示提示和「重试」按钮。自己配置了 draw.io 地址时只用配置的地址。
+- **安装插件不用再克隆仓库**：README 改为直接从 GitHub 添加插件市场（`codex plugin marketplace add CodingFeng101/CanvasAnvil`）。插件市场改名为 `canvasanvil`，之前按 `canvasanvil-local` 添加过的需要重新添加一次。
 
 ### 2026-11-13
 
-**🐛 Fixes**
+**🐛 修复**
 
-- **Diagram: "Drawing the diagram" kept spinning after the diagram was drawn, and edits failed**
-  - After a dependency upgrade the AI SDK expects messages with `parts`; the diagram chat still sent the old format, so tool results never landed and the step stayed "running". That unanswered tool call then made the next request (an edit, for example) fail at the model API.
-  - User messages use the new format; older chats are converted when opened, and steps stuck as running are closed, so they can be edited again.
-- **Interior Design: picked decisions seemed to be ignored**
-  - After you confirm the plan, its decisions show what you picked, along with the note you wrote under the options.
-  - The floorplan request now lists your picks as the final decisions, and the model is told they override the rooms and must-have furniture the plan wrote for its own recommendation (central air conditioning means no wall units, for example).
-- **Interior Design: `Designer unavailable` while generating, fixed only by generating again**
-  - When a repair round reloaded the designer, the checks that followed still used the removed one. Every step now uses the current designer.
-- **Interior Design: the floorplan step kept spinning after switching canvases or reloading**
-  - Leaving the canvas stops the run, but the chat still showed it as running. It now shows as interrupted, with a button to generate again (your picks are kept).
+- **图表绘制：图已经画好，「绘制图表」却一直转圈；局部修改报错**
+  - 原因是依赖升级后 AI SDK 要求消息带 `parts`，图表画布发出的用户消息还是旧格式，工具结果写不回去，于是一直显示进行中；这条没有结果的工具调用又让下一次请求（比如局部修改）被模型接口拒绝。
+  - 用户消息改为新格式；打开旧会话时会自动补齐格式，并把卡在进行中的步骤标为完成，旧会话也能接着改。
+- **室内设计：待定事项选了却像没生效**
+  - 确认方案后，方案里的「已定事项」会显示你实际选的内容，底部写的补充要求也一并显示出来。
+  - 生成户型时，你的选择单独作为「用户已定事项」交给模型，并说明与方案里按推荐写的房间、必备家具冲突时以你的选择为准（例如选了中央空调就不再放挂机）。
+- **室内设计：生成户型时出现 `Designer unavailable`，只能点重新生成**
+  - AI 修复轮如果重新加载了设计器，后续自检会还在用已经移除的旧设计器。现在每一步都使用当前的设计器。
+- **室内设计：切换画布或刷新后，生成步骤一直转圈**
+  - 切走画布会中止正在进行的生成，但对话里还留着「进行中」。现在回来时会显示「已中断」，并给出「重新生成户型」按钮（沿用已选的待定事项）。
 
-**⚡ Improvements**
+**⚡ 改进**
 
-- The Interior Design canvas fills its area like the other canvases, with no margin or frame around it.
-- The duplicate export buttons above the designer are gone; the quote, drawings, DXF, colour plan and renders come from the designer's own Quote and Export drawings at the top right.
-- The README has its promo video back, and the links in its top navigation jump to their sections again.
+- 室内设计画布和其他画布一样占满左侧区域，去掉了四周的留白和边框。
+- 去掉设计器外层重复的导出按钮，报价单、施工图、DXF、彩平图和效果图统一从设计器右上角的「报价」和「导出图纸」导出。
+- README 恢复宣传视频；修复顶部导航点了不跳转的问题。
 
-## ⚖️ License
+## ⚖️ 许可证
 
-CanvasAnvil is released under the MIT License.
-See [LICENSE](LICENSE) for the full license text.
+CanvasAnvil 采用 MIT 协议发布。
+完整协议内容请查看 [LICENSE](LICENSE)。
 
-## 💌 Contact
+## 💌 联系方式
 
 - `3524962421@qq.com`
 
-## ⭐ Star History
+## ⭐ Star 历史
 
 [![Star History Chart](https://api.star-history.com/svg?repos=CodingFeng101/CanvasAnvil&type=Date)](https://star-history.com/#CodingFeng101/CanvasAnvil&Date)
