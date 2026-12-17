@@ -98,34 +98,19 @@ const REPO_URL = "https://github.com/CodingFeng101/CanvasAnvil";
 /** The desktop app's installer: always the newest release, so a new build needs no change here. */
 const DESKTOP_DOWNLOAD_URL = `${REPO_URL}/releases/latest/download/CanvasAnvil-Setup.exe`;
 const MINERU_LINK = "https://mineru.net/";
-const OPENAI_KEYS_LINK = "https://platform.openai.com/api-keys";
 
-/** Where to get a key for the endpoint in Base URL; an unknown endpoint gets OpenAI's page. */
-const KEY_PAGES: Array<[RegExp, string]> = [
-  [/deepseek\.com/, "https://platform.deepseek.com/api_keys"],
-  [/dashscope|aliyuncs\.com/, "https://bailian.console.aliyun.com/?apiKey=1"],
-  [/moonshot/, "https://platform.moonshot.cn/console/api-keys"],
-  [/bigmodel\.cn/, "https://open.bigmodel.cn/usercenter/apikeys"],
-  [/volces\.com|volcengine/, "https://console.volcengine.com/ark/region:ark+cn-beijing/apiKey"],
-  [/siliconflow/, "https://cloud.siliconflow.cn/account/ak"],
-  [/openrouter\.ai/, "https://openrouter.ai/settings/keys"],
-  [/anthropic\.com/, "https://console.anthropic.com/settings/keys"],
-  [/googleapis\.com|generativelanguage/, "https://aistudio.google.com/apikey"],
-  [/dmxapi\.cn/, "https://dmxapi.cn/"],
-  [/infistar\.cc/, "https://www.infistar.cc/register?aff=CANVASANVIL&ref_source=link"],
-  [/88api\.net/, "https://88api.net/sign-up?aff=BRxp"],
+const CUSTOM_PROVIDER = { id: "custom", name: "Custom", zh: "自定义", baseUrl: "", link: "https://platform.openai.com/api-keys" };
+const MODEL_PROVIDERS = [
+  { id: "dmxapi", name: "DMXAPI", zh: "DMXAPI", baseUrl: "https://dmxapi.cn/v1", link: "https://dmxapi.cn/" },
+  { id: "infistar", name: "Infistar", zh: "无限星河", baseUrl: "https://infistar.cc/v1", link: "https://www.infistar.cc/register?aff=CANVASANVIL&ref_source=link" },
+  { id: "88api", name: "88API", zh: "88API", baseUrl: "https://api.88api.net/v1", link: "https://88api.net/sign-up?aff=BRxp" },
+  CUSTOM_PROVIDER,
 ];
-function keyPageFor(baseUrl: string): string {
-  const url = (baseUrl || "").toLowerCase();
-  return KEY_PAGES.find(([re]) => re.test(url))?.[1] ?? OPENAI_KEYS_LINK;
+
+function providerForBaseUrl(baseUrl: string) {
+  const url = baseUrl.replace(/\/+$/, "");
+  return MODEL_PROVIDERS.find((provider) => provider.baseUrl === url) ?? CUSTOM_PROVIDER;
 }
-
-const RECOMMENDED_PROVIDERS = [
-  { name: "DMXAPI", zh: "DMXAPI", url: "https://dmxapi.cn/v1" },
-  { name: "Infistar", zh: "无限星河", url: "https://infistar.cc/v1" },
-  { name: "88API", zh: "88API", url: "https://api.88api.net/v1" },
-  { name: "Custom", zh: "自定义", url: "" },
-];
 
 type SectionId = SettingsSection;
 
@@ -499,6 +484,10 @@ function SettingsPanel({ initial, focus, onClose }: { initial: SectionId; focus?
   useConstraintsVersion();
   const [query, setQuery] = useState("");
   const [config, setConfig] = useState<AIConfig>(() => getAIConfig());
+  const [providers, setProviders] = useState(() => ({
+    text: providerForBaseUrl(config.textBaseUrl),
+    image: providerForBaseUrl(config.imageBaseUrl),
+  }));
   const [testing, setTesting] = useState<ChannelKey | null>(null);
   const [usage, setUsage] = useState<{ used: number; quota: number } | null>(null);
   const [workCount, setWorkCount] = useState<number | null>(null);
@@ -688,6 +677,10 @@ function SettingsPanel({ initial, focus, onClose }: { initial: SectionId; focus?
   const channelRows = (channel: ChannelKey, name: string, desc: string, modelHint: string): RowSpec[] => {
     const f = CHANNEL_FIELDS[channel];
     const setBaseUrl = (url: string) => patchConfig({ [f.baseUrl]: url });
+    const provider = providers[channel];
+    const providerLabel = zh ? "供应商" : "Provider";
+    const linkName = provider.id === "custom" ? "OpenAI" : zh ? provider.zh : provider.name;
+    const linkLabel = zh ? `前往 ${linkName} 申请 API Key` : `Get an API key from ${linkName}`;
     // One channel is one block: its models, base URL and key together, no rules between them.
     const group: RowGroup = {
       id: channel,
@@ -714,29 +707,36 @@ function SettingsPanel({ initial, focus, onClose }: { initial: SectionId; focus?
       {
         section: "models",
         group,
-        id: `${channel}-base`,
-        title: "Base URL",
-        desc: zh ? "任何 OpenAI 兼容端点都可以。" : "Any OpenAI-compatible endpoint.",
-        control: <TextField label="Base URL" value={config[f.baseUrl]} onChange={setBaseUrl} placeholder="https://api.openai.com/v1" />,
-        below: (
-          <div className="flex flex-wrap items-center gap-2 text-[13px]">
-            <span className="text-muted-foreground">{zh ? "推荐供应商" : "Recommended providers"}</span>
-            {RECOMMENDED_PROVIDERS.map((provider) => (
-              <button
-                key={provider.url}
-                type="button"
-                title={provider.url || (zh ? "清空地址后填写自己的 Base URL" : "Clear the field and enter your own Base URL")}
-                aria-pressed={provider.url ? config[f.baseUrl] === provider.url : !RECOMMENDED_PROVIDERS.some((item) => item.url && item.url === config[f.baseUrl])}
-                className="rounded-lg border border-border px-2.5 py-1 hover:bg-foreground/[0.05] aria-pressed:border-foreground/30 aria-pressed:bg-foreground/[0.08]"
-                onClick={() => setBaseUrl(provider.url)}
-              >
-                {zh ? provider.zh : provider.name}
-              </button>
-            ))}
+        id: `${channel}-provider`,
+        title: providerLabel,
+        control: (
+          <div className="flex items-center gap-2">
+            <SelectBox
+              label={providerLabel}
+              value={provider.id}
+              options={MODEL_PROVIDERS.map((item) => ({ value: item.id, label: zh ? item.zh : item.name }))}
+              onChange={(id) => {
+                const next = MODEL_PROVIDERS.find((item) => item.id === id);
+                if (!next || next.id === provider.id) return;
+                setProviders((current) => ({ ...current, [channel]: next }));
+                setBaseUrl(next.baseUrl);
+              }}
+            />
+            <a href={provider.link} target="_blank" rel="noreferrer" aria-label={linkLabel} title={linkLabel} className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-foreground/[0.06] text-muted-foreground hover:bg-foreground/[0.1] hover:text-foreground">
+              <ExternalLink className="size-3.5" />
+            </a>
           </div>
         ),
         keywords: `endpoint url provider 推荐供应商 DMXAPI Infistar 无限星河 88API ${name}`,
       },
+      ...(provider.id === "custom" ? [{
+        section: "models" as const,
+        group,
+        id: `${channel}-base`,
+        title: "Base URL",
+        desc: zh ? "任何 OpenAI 兼容端点都可以。" : "Any OpenAI-compatible endpoint.",
+        control: <TextField label="Base URL" value={config[f.baseUrl]} onChange={setBaseUrl} placeholder="https://api.openai.com/v1" />,
+      }] : []),
       {
         section: "models",
         group,
@@ -744,14 +744,7 @@ function SettingsPanel({ initial, focus, onClose }: { initial: SectionId; focus?
         title: "API Key",
         desc: zh ? "只存在这台设备的浏览器里。" : "Kept only in this browser.",
         badge: local,
-        control: (
-          <div className="flex items-center gap-2">
-            <a href={keyPageFor(config[f.baseUrl])} target="_blank" rel="noreferrer" title={zh ? "获取 API Key" : "Get an API key"} className="text-muted-foreground hover:text-foreground">
-              <ExternalLink className="size-3.5" />
-            </a>
-            <SecretField zh={zh} label="API Key" value={config[f.apiKey]} onChange={(v) => patchConfig({ [f.apiKey]: v } as Partial<AIConfig>)} placeholder="sk-..." />
-          </div>
-        ),
+        control: <SecretField zh={zh} label="API Key" value={config[f.apiKey]} onChange={(v) => patchConfig({ [f.apiKey]: v } as Partial<AIConfig>)} placeholder="sk-..." />,
         keywords: `key token secret ${name}`,
       },
     ];
@@ -1117,18 +1110,6 @@ function SettingsPanel({ initial, focus, onClose }: { initial: SectionId; focus?
         </div>
       ),
       keywords: "pdf mineru token",
-    },
-    {
-      section: "models",
-      id: "keys",
-      title: zh ? "还没有 API Key？" : "No API key yet?",
-      desc: zh ? "可以去 OpenAI 或任意兼容服务商申请。" : "Get one from OpenAI or any compatible provider.",
-      control: (
-        <a href={keyPageFor(config.textBaseUrl)} target="_blank" rel="noreferrer" className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-foreground/[0.06] px-3 text-[13px] text-foreground hover:bg-foreground/[0.1]">
-          {zh ? "去申请" : "Get a key"}
-          <ExternalLink className="size-3.5" />
-        </a>
-      ),
     },
     {
       section: "models",
