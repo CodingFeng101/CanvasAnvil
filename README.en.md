@@ -75,7 +75,7 @@ https://github.com/user-attachments/assets/bbb01650-569e-4823-8a8c-dd71fa8ed582
   </tr>
   <tr>
     <td width="28%" align="center" valign="middle">
-      <a href="https://a6api.vip"><img src="public/examples/readme-previews/sponsors/a6api.jpg" alt="A6API Token Exchange" width="180" /></a>
+      <a href="https://a6api.ai/?auth=register&amp;aff=hnke"><img src="public/examples/readme-previews/sponsors/a6api.jpg" alt="A6API Token Exchange" width="180" /></a>
     </td>
     <td valign="middle">
       <strong>A6API | Token marketplace and AI model price comparison</strong><br />
@@ -84,7 +84,8 @@ https://github.com/user-attachments/assets/bbb01650-569e-4823-8a8c-dd71fa8ed582
       🛡 <strong>10× compensation for counterfeit models</strong><br />
       A6API checks for downgraded or misrepresented models and inflated token counts.<br />
       ⚡ <strong>Direct connections in China with latency as low as 14 ms</strong><br />
-      Smart routing lets you switch between providers to cut costs and simplify integration.
+      Smart routing lets you switch between providers to cut costs and simplify integration.<br />
+      <a href="https://a6api.ai/?auth=register&amp;aff=hnke"><strong>Sign up through this link to get 10 million free tokens every day.</strong></a>
     </td>
   </tr>
 </table>

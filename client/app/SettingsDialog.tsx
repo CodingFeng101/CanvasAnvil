@@ -104,7 +104,7 @@ const MODEL_PROVIDERS = [
   { id: "dmxapi", name: "DMXAPI", zh: "DMXAPI", baseUrl: "https://dmxapi.cn/v1", link: "https://dmxapi.cn/" },
   { id: "infistar", name: "Infistar", zh: "无限星河", baseUrl: "https://infistar.cc/v1", link: "https://www.infistar.cc/register?aff=CANVASANVIL&ref_source=link" },
   { id: "88api", name: "88API", zh: "88API", baseUrl: "https://api.88api.net/v1", link: "https://88api.net/sign-up?aff=BRxp" },
-  { id: "a6api", name: "A6API", zh: "A6API", baseUrl: "https://a6api666.top/v1", link: "https://a6api.vip" },
+  { id: "a6api", name: "A6API", zh: "A6API", baseUrl: "https://a6api666.top/v1", link: "https://a6api.ai/?auth=register&aff=hnke" },
   CUSTOM_PROVIDER,
 ];
 

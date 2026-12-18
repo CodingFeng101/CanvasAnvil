@@ -75,7 +75,7 @@ https://github.com/user-attachments/assets/bbb01650-569e-4823-8a8c-dd71fa8ed582
   </tr>
   <tr>
     <td width="28%" align="center" valign="middle">
-      <a href="https://a6api.vip"><img src="public/examples/readme-previews/sponsors/a6api.jpg" alt="A6API Token 交易所" width="180" /></a>
+      <a href="https://a6api.ai/?auth=register&amp;aff=hnke"><img src="public/examples/readme-previews/sponsors/a6api.jpg" alt="A6API Token 交易所" width="180" /></a>
     </td>
     <td valign="middle">
       <strong>【A6API｜Token 源头网 · 全网模型比价网】</strong><br />
@@ -84,7 +84,8 @@ https://github.com/user-attachments/assets/bbb01650-569e-4823-8a8c-dd71fa8ed582
       🛡 <strong>保真渠道，假一赔十</strong><br />
       严查模型掺水、假冒与 Token 虚标，让低价与品质同行！<br />
       ⚡ <strong>国内直连，延迟低至14ms</strong><br />
-      智能路由，多渠道灵活切换，省钱、省心，接入更便捷！
+      智能路由，多渠道灵活切换，省钱、省心，接入更便捷！<br />
+      <a href="https://a6api.ai/?auth=register&amp;aff=hnke"><strong>通过此链接注册注册每日赠送 1,000万Token</strong></a>
     </td>
   </tr>
 </table>
