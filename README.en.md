@@ -75,15 +75,16 @@ https://github.com/user-attachments/assets/bbb01650-569e-4823-8a8c-dd71fa8ed582
   </tr>
   <tr>
     <td width="28%" align="center" valign="middle">
-      <a href="https://mozhenzhen.com/go/canvasanvil"><img src="public/examples/readme-previews/sponsors/mozhenzhen.png" alt="模真真 Mozhenzhen" width="180" /></a>
+      <a href="https://a6api.vip"><img src="public/examples/readme-previews/sponsors/a6api.jpg" alt="A6API Token Exchange" width="180" /></a>
     </td>
     <td valign="middle">
-      <strong>🐼 Partner Pick: Stop overpaying for AI! Check Mozhenzhen before you buy</strong> — <a href="https://mozhenzhen.com/go/canvasanvil">Mozhenzhen</a><br />
-      🏷️ <strong>Price Check</strong>: 2,000+ models · 350,000+ channels compared side-by-side / Compare official plans, API relays and pay-as-you-go rates<br />
-      🛡️ <strong>Verification</strong>: 5,000+ API relays · 100,000 reports to spot fake or downgraded models / Check model authenticity and real developer reviews<br />
-      🧭 <strong>Account &amp; Top-up Directory</strong>: 1,200+ vendors · 20,000+ listings with clear pricing and warranty details<br />
-      🎁 <strong>Free Perks</strong>: Daily updates on free API credits and community services<br />
-      ⭐ Always free · No AI services sold · Rankings based on data only / <a href="https://mozhenzhen.com/go/canvasanvil">👉</a>
+      <strong>A6API | Token marketplace and AI model price comparison</strong><br />
+      💰 <strong>Wholesale prices directly from suppliers</strong><br />
+      A6API is building a marketplace where thousands of suppliers compete on price. GPT pricing multipliers start at 0.01 to help your budget go further.<br />
+      🛡 <strong>10× compensation for counterfeit models</strong><br />
+      A6API checks for downgraded or misrepresented models and inflated token counts.<br />
+      ⚡ <strong>Direct connections in China with latency as low as 14 ms</strong><br />
+      Smart routing lets you switch between providers to cut costs and simplify integration.
     </td>
   </tr>
 </table>

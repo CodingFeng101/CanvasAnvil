@@ -75,15 +75,16 @@ https://github.com/user-attachments/assets/bbb01650-569e-4823-8a8c-dd71fa8ed582
   </tr>
   <tr>
     <td width="28%" align="center" valign="middle">
-      <a href="https://mozhenzhen.com/go/canvasanvil"><img src="public/examples/readme-previews/sponsors/mozhenzhen.png" alt="模真真 Mozhenzhen" width="180" /></a>
+      <a href="https://a6api.vip"><img src="public/examples/readme-previews/sponsors/a6api.jpg" alt="A6API Token 交易所" width="180" /></a>
     </td>
     <td valign="middle">
-      <strong>🐼 Partner Pick · 合作推荐：买 AI 别花冤枉钱！花钱前先查【模真真 Mozhenzhen】</strong> / Stop overpaying for AI — check Mozhenzhen <a href="https://mozhenzhen.com/go/canvasanvil">before you buy</a>:<br />
-      🏷️ 【比价 Price Check】2000+ 模型 · 35 万+ 渠道同台比价 / Compare official plans, API relays &amp; pay-as-you-go rates side-by-side<br />
-      🛡️ 【验真 Verification】5000+ 中转站 · 10 万份报告查假模型与降智 / Audit model authenticity &amp; real developer reviews<br />
-      🧭 【买号/充值导航 Accounts】1200+ 号商 · 2 万+ 商品看清价格与质保 / Upfront pricing, delivery speed &amp; warranty<br />
-      🎁 【羊毛 Free Perks】每天更新免费额度与公益站合集 / Daily updated free API credits &amp; promos<br />
-      ⭐ 全部免费 · 不卖任何 AI 服务，排名只看数据 / Always Free &amp; Data-Driven <a href="https://mozhenzhen.com/go/canvasanvil">👉</a>
+      <strong>【A6API｜Token 源头网 · 全网模型比价网】</strong><br />
+      💰 <strong>源头交易，超低价批发</strong><br />
+      打造万家竞价的 Token 交易市场，冲击全网最低价！GPT 倍率低至 0.01，让每一笔预算更耐用！<br />
+      🛡 <strong>保真渠道，假一赔十</strong><br />
+      严查模型掺水、假冒与 Token 虚标，让低价与品质同行！<br />
+      ⚡ <strong>国内直连，延迟低至14ms</strong><br />
+      智能路由，多渠道灵活切换，省钱、省心，接入更便捷！
     </td>
   </tr>
 </table>

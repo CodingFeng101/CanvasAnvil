@@ -104,6 +104,7 @@ const MODEL_PROVIDERS = [
   { id: "dmxapi", name: "DMXAPI", zh: "DMXAPI", baseUrl: "https://dmxapi.cn/v1", link: "https://dmxapi.cn/" },
   { id: "infistar", name: "Infistar", zh: "无限星河", baseUrl: "https://infistar.cc/v1", link: "https://www.infistar.cc/register?aff=CANVASANVIL&ref_source=link" },
   { id: "88api", name: "88API", zh: "88API", baseUrl: "https://api.88api.net/v1", link: "https://88api.net/sign-up?aff=BRxp" },
+  { id: "a6api", name: "A6API", zh: "A6API", baseUrl: "https://a6api666.top/v1", link: "https://a6api.vip" },
   CUSTOM_PROVIDER,
 ];
 
@@ -727,7 +728,7 @@ function SettingsPanel({ initial, focus, onClose }: { initial: SectionId; focus?
             </a>
           </div>
         ),
-        keywords: `endpoint url provider 推荐供应商 DMXAPI Infistar 无限星河 88API ${name}`,
+        keywords: `endpoint url provider 推荐供应商 DMXAPI Infistar 无限星河 88API A6API ${name}`,
       },
       ...(provider.id === "custom" ? [{
         section: "models" as const,
@@ -1110,19 +1111,6 @@ function SettingsPanel({ initial, focus, onClose }: { initial: SectionId; focus?
         </div>
       ),
       keywords: "pdf mineru token",
-    },
-    {
-      section: "models",
-      id: "model-verification",
-      title: zh ? "模真真" : "Mozhenzhen",
-      desc: zh ? "免费比价、验证模型真伪、检查模型降智。" : "Compare prices and check model authenticity and quality for free.",
-      control: (
-        <a href="https://mozhenzhen.com/go/canvasanvil" target="_blank" rel="noreferrer" className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-foreground/[0.06] px-3 text-[13px] text-foreground hover:bg-foreground/[0.1]">
-          {zh ? "模型打假" : "Verify models"}
-          <ExternalLink className="size-3.5" />
-        </a>
-      ),
-      keywords: "模型打假 模真真 Mozhenzhen verify models",
     },
     // Constraints
     ...(
