@@ -76,3 +76,28 @@ test("Diagram chat keeps supported message formats when normalizing", () => {
     ],
   ]);
 });
+
+test("Diagram chat disables Luna reasoning when sending diagram tools", async (t) => {
+  const modelFetch = t.mock.method(globalThis, "fetch", async () =>
+    new Response("data: [DONE]\n\n", {
+      headers: { "content-type": "text/event-stream" },
+    }),
+  );
+
+  for (const [model, reasoningEffort] of [["gpt-6-luna", "none"], [aiConfig.textModel, undefined]] as const) {
+    const response = await POST(new Request("http://localhost/api/chat", {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-ai-model": model },
+      body: JSON.stringify({ aiConfig, messages: [{ id: "u1", role: "user", content: "Draw a diagram" }] }),
+    }));
+    assert.equal(response.status, 200);
+    await response.text();
+
+    const request = JSON.parse(modelFetch.mock.calls.at(-1)?.arguments[1]?.body as string);
+    assert.equal(request.model, model);
+    assert.equal(request.reasoning_effort, reasoningEffort);
+    assert.ok(request.tools.some((tool: { function: { name: string } }) => tool.function.name === "display_diagram"));
+    assert.ok(request.tools.some((tool: { function: { name: string } }) => tool.function.name === "edit_diagram"));
+  }
+  assert.equal(modelFetch.mock.callCount(), 2);
+});

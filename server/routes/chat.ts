@@ -474,6 +474,10 @@ ${lastMessageText}
                         stopWhen: stepCountIs(5),
                         messages: allMessages,
                         ...(maxOutputTokens > 0 && { maxOutputTokens }),
+                    // Luna only supports tool calls in Chat Completions with reasoning disabled.
+                    ...(modelId === "gpt-6-luna" && {
+                        providerOptions: { openai: { reasoningEffort: "none" } },
+                    }),
                     ...(getTelemetryConfig({ sessionId: validSessionId, userId }) && {
                         experimental_telemetry: getTelemetryConfig({
                             sessionId: validSessionId,
