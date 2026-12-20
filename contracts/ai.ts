@@ -90,10 +90,10 @@ export const DEFAULT_BASE_URL = "https://api.openai.com/v1";
 export const DEFAULT_AI_CONFIG: AIConfig = {
   textApiKey: "",
   textBaseUrl: DEFAULT_BASE_URL,
-  textModel: "gpt-4o-mini",
+  textModel: "gpt-6-luna",
   imageApiKey: "",
   imageBaseUrl: DEFAULT_BASE_URL,
-  imageModel: "gpt-image-1",
+  imageModel: "gpt-image-2.5-sunburst",
   fileParserApiToken: "",
   systemPrompt: "",
 };

@@ -1095,8 +1095,8 @@ function SettingsPanel({ initial, focus, onClose }: { initial: SectionId; focus?
       keywords: "sound volume 音量",
     },
     // Models
-    ...channelRows("text", zh ? "文本模型" : "Text model", zh ? "聊天、写作和看图都用它。" : "Used for chat, writing and reading images.", "gpt-4o-mini"),
-    ...channelRows("image", zh ? "图像模型" : "Image model", zh ? "只用来生成图片，和文本模型互不影响。" : "Only for generating images; separate from the text model.", "gpt-image-1"),
+    ...channelRows("text", zh ? "文本模型" : "Text model", zh ? "聊天、写作和看图都用它。" : "Used for chat, writing and reading images.", "gpt-6-luna"),
+    ...channelRows("image", zh ? "图像模型" : "Image model", zh ? "只用来生成图片，和文本模型互不影响。" : "Only for generating images; separate from the text model.", "gpt-image-2.5-sunburst"),
     {
       section: "models",
       id: "mineru",
