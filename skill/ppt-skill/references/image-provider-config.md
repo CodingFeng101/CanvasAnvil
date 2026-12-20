@@ -32,7 +32,7 @@ Never commit the filled file.
 {
   "apiKey": "YOUR_KEY",
   "baseUrl": "https://api.openai.com/v1",
-  "model": "gpt-image-1"
+  "model": "gpt-image-2.5-sunburst"
 }
 ```
 
