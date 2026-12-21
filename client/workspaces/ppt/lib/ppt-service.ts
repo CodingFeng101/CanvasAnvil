@@ -1,4 +1,5 @@
 import { generateChatMessage, generateImage, streamChatText } from "@/ai/client"
+import { constraintsFor } from "@/shared/constraints"
 import { parsePartialJson } from "@/shared/lib/partial-json"
 import { FREEFORM, PPTX_SHAPE, type ShapeName } from "@/workspaces/ppt/lib/shapes"
 import { buildRisenPrompt } from "./risen-prompt"
@@ -927,8 +928,11 @@ export function partialOutlinePages(raw: string): PptPage[] {
 
 /** The plan request, streamed when the caller wants to watch it arrive. */
 async function requestPlan(prompt: string, onText?: (text: string) => void): Promise<string> {
+    // Standing instructions (manual constraints + learned design memory)
+    // ride along here too, not only in the chat panel's own requests.
+    const constraints = constraintsFor("ppt")
     const messages = [
-        { role: "system" as const, content: PPT_OUTLINE_SYSTEM },
+        { role: "system" as const, content: constraints ? `${PPT_OUTLINE_SYSTEM}\n\n${constraints}` : PPT_OUTLINE_SYSTEM },
         { role: "user" as const, content: prompt },
     ]
     if (!onText) return await generateChatMessage(messages, undefined, { timeoutMs: PLAN_TIMEOUT_MS })

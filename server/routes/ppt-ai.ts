@@ -11,7 +11,7 @@ import type { AIConfig, ImageQuality, ImageSize, MultimodalMessage } from "../..
  */
 
 type RequestBody =
-    | { kind: "chat"; aiConfig?: Partial<AIConfig>; messages?: MultimodalMessage[]; model?: string }
+    | { kind: "chat"; aiConfig?: Partial<AIConfig>; messages?: MultimodalMessage[]; model?: string; temperature?: number }
     | {
           kind: "image"
           aiConfig?: Partial<AIConfig>
@@ -49,7 +49,11 @@ export async function POST(req: Request) {
                 return badRequest("Missing text model, API key, or messages.")
             }
 
-            const { text: content, usage } = await generateTextWithUsage({ channel, messages })
+            const temperature =
+                typeof body.temperature === "number" && body.temperature >= 0 && body.temperature <= 2
+                    ? body.temperature
+                    : undefined
+            const { text: content, usage } = await generateTextWithUsage({ channel, messages, temperature })
             return Response.json({ content, ...(usage && { usage }) }, { headers: jsonHeaders })
         }
 

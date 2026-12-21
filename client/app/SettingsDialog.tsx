@@ -80,6 +80,14 @@ import { useTheme, type Theme } from "@/shared/theme";
 import { listedWorks } from "@/shared/works/works-index";
 import { OPEN_SETTINGS_EVENT, takePendingSettings, type OpenSettingsDetail, type SettingsSection } from "@/shared/settings-bus";
 import { getConstraint, setConstraintEnabled, setConstraintText, useConstraintsVersion, type ConstraintScope } from "@/shared/constraints";
+import {
+  clearDesignMemory,
+  deleteDesignMemoryEntry,
+  loadDesignMemory,
+  setDesignMemoryEnabled,
+  updateDesignMemoryEntry,
+  useDesignMemoryVersion,
+} from "@/shared/design-memory";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
 
@@ -472,9 +480,16 @@ function SettingsPanel({ initial, focus, onClose }: { initial: SectionId; focus?
   const control = useWorksControl();
   const [section, setSection] = useState<SectionId>(initial);
   useEffect(() => setSection(initial), [initial]);
+  // Memory has two tabs: learned entries get the room (they only grow),
+  // hand-written rules keep their text boxes on the other tab.
+  const [memoryTab, setMemoryTab] = useState<"auto" | "manual">("auto");
+  const [memoryScope, setMemoryScope] = useState<ConstraintScope | "any">("any");
+  const [memoryQuery, setMemoryQuery] = useState("");
   // Opened for one row (the + menu's Constraints opens this canvas's): bring it into view and focus it.
   useEffect(() => {
     if (!focus) return;
+    if (focus.startsWith("constraint-")) setMemoryTab("manual");
+    if (focus === "design-memory") setMemoryTab("auto");
     const id = window.setTimeout(() => {
       const row = document.getElementById(`settings-row-${focus}`);
       row?.scrollIntoView({ block: "center" });
@@ -483,6 +498,7 @@ function SettingsPanel({ initial, focus, onClose }: { initial: SectionId; focus?
     return () => window.clearTimeout(id);
   }, [focus, initial]);
   useConstraintsVersion();
+  useDesignMemoryVersion();
   const [query, setQuery] = useState("");
   const [config, setConfig] = useState<AIConfig>(() => getAIConfig());
   const [providers, setProviders] = useState(() => ({
@@ -1145,6 +1161,166 @@ function SettingsPanel({ initial, focus, onClose }: { initial: SectionId; focus?
         ),
       };
     }),
+    // Design memory: learned preferences, on their own tab with room to grow.
+    (() => {
+      const memory = loadDesignMemory();
+      const scopeLabel: Record<ConstraintScope, string> = {
+        all: zh ? "全部画布" : "All canvases",
+        diagram: zh ? "图表绘制" : "Diagram",
+        cad: zh ? "室内设计" : "Interior",
+        ppt: zh ? "PPT 演示" : "Slides",
+        canvas: zh ? "自由绘制" : "Free drawing",
+      };
+      const scopeOrder: ConstraintScope[] = ["all", "diagram", "cad", "ppt", "canvas"];
+      const entries = memory.entries.filter((e) => e.valid);
+      const needle = memoryQuery.trim().toLowerCase();
+      const shown = entries.filter(
+        (e) => (memoryScope === "any" || e.scope === memoryScope) && (!needle || e.text.toLowerCase().includes(needle)),
+      );
+      const day = (ts: number) =>
+        new Date(ts).toLocaleDateString(zh ? "zh-CN" : "en", { month: "short", day: "numeric" });
+      return {
+        section: "constraints",
+        id: "design-memory",
+        title: zh ? "设计记忆（自动学习）" : "Design memory (learned)",
+        desc: zh
+          ? `开启后，它会从对话里学你的设计偏好，只存在这台设备上，已学 ${entries.length} 条。`
+          : `When on, it learns your design preferences from conversations, stored only on this device. ${entries.length} learned so far.`,
+        keywords: "memory 记忆 design 自动学习 preference 偏好",
+        control: (
+          <Toggle
+            label={zh ? "设计记忆" : "Design memory"}
+            checked={memory.enabled}
+            onChange={(v) => setDesignMemoryEnabled(v)}
+          />
+        ),
+        below: (
+          <div>
+            {entries.length > 0 && (
+              <div className="mb-3 flex flex-wrap items-center gap-1.5">
+                {(["any", ...scopeOrder] as const).map((scope) => {
+                  const count = scope === "any" ? entries.length : entries.filter((e) => e.scope === scope).length;
+                  if (scope !== "any" && count === 0) return null;
+                  const active = memoryScope === scope;
+                  return (
+                    <button
+                      key={scope}
+                      type="button"
+                      onClick={() => setMemoryScope(scope)}
+                      className={cn(
+                        "rounded-full px-2.5 py-1 text-[12px] transition-colors duration-fast",
+                        active
+                          ? "bg-foreground/[0.1] font-medium text-foreground"
+                          : "text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground",
+                      )}
+                    >
+                      {scope === "any" ? (zh ? "全部" : "All") : scopeLabel[scope]}
+                      <span className="ml-1 text-muted-foreground">{count}</span>
+                    </button>
+                  );
+                })}
+                {(entries.length > 8 || memoryQuery.trim().length > 0) && (
+                  <input
+                    value={memoryQuery}
+                    onChange={(e) => setMemoryQuery(e.target.value)}
+                    placeholder={zh ? "搜索记忆" : "Search memory"}
+                    aria-label={zh ? "搜索记忆" : "Search memory"}
+                    className="ml-auto h-7 w-[160px] rounded-lg bg-foreground/[0.05] px-2.5 text-[12.5px] text-foreground outline-none placeholder:text-muted-foreground/70 focus-visible:bg-foreground/[0.07]"
+                  />
+                )}
+              </div>
+            )}
+            {entries.length === 0 ? (
+              <div className="rounded-xl border border-dashed border-border/80 px-4 py-6 text-center">
+                <p className="text-[13.5px] text-foreground">{zh ? "还没有学到的偏好" : "Nothing learned yet"}</p>
+                <p className="mx-auto mt-1 max-w-[420px] text-[12.5px] leading-relaxed text-muted-foreground">
+                  {zh
+                    ? "打开上面的开关，正常聊天做作品即可。在对话里说「记住以后……」会直接生效；反复纠正的偏好，出现两次后也会被记住。"
+                    : "Turn the switch on and just work as usual. Say “remember to always…” in a chat and it applies at once; a correction repeated across two works is learned too."}
+                </p>
+              </div>
+            ) : shown.length === 0 ? (
+              <p className="py-6 text-center text-[13px] text-muted-foreground">
+                {zh ? "没有符合筛选的记忆。" : "No memory matches this filter."}
+              </p>
+            ) : (
+              <div className="max-h-[440px] space-y-4 overflow-y-auto pr-1 scrollbar-thin">
+                {scopeOrder
+                  .filter((scope) => shown.some((e) => e.scope === scope))
+                  .map((scope) => (
+                    <div key={scope}>
+                      <div className="mb-1.5 text-[11.5px] font-medium text-muted-foreground">{scopeLabel[scope]}</div>
+                      <div className="space-y-2">
+                        {shown
+                          .filter((e) => e.scope === scope)
+                          .map((entry) => (
+                            <div
+                              key={entry.id}
+                              className={cn(
+                                "rounded-xl border border-border/60 bg-foreground/[0.03] px-3.5 py-2.5",
+                                !entry.enabled && "opacity-55",
+                              )}
+                            >
+                              <div className="flex items-center gap-2">
+                                <input
+                                  aria-label={entry.text}
+                                  defaultValue={entry.text}
+                                  onBlur={(e) => updateDesignMemoryEntry(entry.id, { text: e.target.value })}
+                                  className="min-w-0 flex-1 bg-transparent text-[13.5px] text-foreground outline-none"
+                                />
+                                <Toggle
+                                  label={entry.text}
+                                  checked={entry.enabled}
+                                  onChange={(v) => updateDesignMemoryEntry(entry.id, { enabled: v })}
+                                />
+                                <button
+                                  type="button"
+                                  onClick={() => deleteDesignMemoryEntry(entry.id)}
+                                  className="shrink-0 text-[12px] text-muted-foreground hover:text-foreground"
+                                >
+                                  {zh ? "删除" : "Delete"}
+                                </button>
+                              </div>
+                              <div className="mt-1 text-[11.5px] text-muted-foreground">
+                                {[
+                                  zh ? `${day(entry.createdAt)} 学到` : `Learned ${day(entry.createdAt)}`,
+                                  entry.uses > 0
+                                    ? zh
+                                      ? `已生效 ${entry.uses} 次`
+                                      : `Applied ${entry.uses}×`
+                                    : zh
+                                      ? "尚未生效"
+                                      : "Not applied yet",
+                                  !entry.enabled ? (zh ? "已关闭" : "Off") : null,
+                                ]
+                                  .filter(Boolean)
+                                  .join(" · ")}
+                              </div>
+                            </div>
+                          ))}
+                      </div>
+                    </div>
+                  ))}
+              </div>
+            )}
+            {entries.length > 0 && (
+              <div className="mt-3 flex items-center justify-between">
+                <span className="text-[12px] text-muted-foreground">
+                  {zh ? "学错了？点条目文字即可修改。" : "Learned something wrong? Click an entry to edit it."}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => clearDesignMemory()}
+                  className="shrink-0 text-[12px] text-muted-foreground hover:text-foreground"
+                >
+                  {zh ? "清空全部记忆" : "Clear all memory"}
+                </button>
+              </div>
+            )}
+          </div>
+        ),
+      } satisfies RowSpec;
+    })(),
     // Shortcuts
     ...(
       [
@@ -1745,7 +1921,43 @@ function SettingsPanel({ initial, focus, onClose }: { initial: SectionId; focus?
               <>
                 <h3 className="font-display text-[22px] leading-tight tracking-[-0.01em] text-foreground">{current.label}</h3>
                 <p className="aside-voice mb-3 mt-1 text-[14px] text-muted-foreground">{SECTION_LINES[section][lang]}</p>
-                <RowList rows={rows.filter((r) => r.section === section)} />
+                {section === "constraints" ? (
+                  <>
+                    <div className="mb-1 flex gap-1 rounded-xl bg-foreground/[0.05] p-1" role="tablist" aria-label={zh ? "记忆" : "Memory"}>
+                      {(
+                        [
+                          ["auto", zh ? "自动记忆" : "Learned"],
+                          ["manual", zh ? "手动规则" : "Hand-written"],
+                        ] as const
+                      ).map(([tab, label]) => (
+                        <button
+                          key={tab}
+                          type="button"
+                          role="tab"
+                          aria-selected={memoryTab === tab}
+                          onClick={() => setMemoryTab(tab)}
+                          className={cn(
+                            "flex-1 rounded-lg py-1.5 text-[13px] transition-colors duration-fast",
+                            memoryTab === tab
+                              ? "bg-card font-medium text-foreground shadow-[0_1px_3px_rgba(0,0,0,0.08)]"
+                              : "text-muted-foreground hover:text-foreground",
+                          )}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                    <RowList
+                      rows={rows.filter(
+                        (r) =>
+                          r.section === "constraints" &&
+                          (memoryTab === "auto" ? r.id === "design-memory" : r.id.startsWith("constraint-")),
+                      )}
+                    />
+                  </>
+                ) : (
+                  <RowList rows={rows.filter((r) => r.section === section)} />
+                )}
                 {/* The About page ends the way a book does, with the maker's mark. */}
                 {section === "about" && (
                   <div className="mt-12 flex flex-col items-center gap-2 text-center">

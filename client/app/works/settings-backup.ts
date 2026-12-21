@@ -1,5 +1,6 @@
 import { STORAGE_GLOBAL_CONSTRAINTS_KEY } from "@/shared/chat/global-constraints-dialog";
 import { CONSTRAINT_KEYS } from "@/shared/constraints";
+import { DESIGN_MEMORY_KEY } from "@/shared/design-memory";
 
 /*
  * Everything outside the works that makes this browser's CanvasAnvil look and
@@ -31,6 +32,7 @@ const SETTINGS_KEYS = [
   STORAGE_GLOBAL_CONSTRAINTS_KEY,
   ...Object.values(CONSTRAINT_KEYS),
   "CanvasAnvil-constraints-enabled-v1",
+  DESIGN_MEMORY_KEY,
   // Models
   "CanvasAnvil-model-lists-v1",
   AI_CONFIG_KEY,

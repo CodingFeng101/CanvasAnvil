@@ -50,6 +50,8 @@ export interface TextRequest {
   channel: AIChannel;
   messages: MultimodalMessage[];
   signal?: AbortSignal;
+  /** Sampling temperature; omitted keeps the provider default. */
+  temperature?: number;
 }
 
 /**

@@ -39,10 +39,12 @@ export interface ImageGenerationRequest {
 export type GenerateChatMessageOptions = {
   signal?: AbortSignal;
   timeoutMs?: number;
+  /** Sampling temperature; omitted keeps the provider default. */
+  temperature?: number;
 };
 
 type ProxyRequest =
-  | { kind: "chat"; aiConfig: AIConfig; messages: MultimodalMessage[]; model?: string }
+  | { kind: "chat"; aiConfig: AIConfig; messages: MultimodalMessage[]; model?: string; temperature?: number }
   | ({ kind: "image"; aiConfig: AIConfig; model?: string } & ImageGenerationRequest);
 
 async function callProxy<T>(body: ProxyRequest, signal?: AbortSignal): Promise<T> {
@@ -141,7 +143,7 @@ export async function generatePptProxyChatMessage(
 ) {
   const { config, channel } = requireTextChannel();
   const data = await callProxy<{ content?: string }>(
-    { kind: "chat", aiConfig: config, messages, model: model || channel.model },
+    { kind: "chat", aiConfig: config, messages, model: model || channel.model, temperature: options?.temperature },
     options?.signal,
   );
   return String(data?.content || "");

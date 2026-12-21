@@ -15,7 +15,7 @@ import {
 } from "@/workspaces/ppt/lib/deck-flow";
 import type { WorkReference } from "@/shared/references/types";
 import { reportSourceItems } from "@/workspaces/ppt/canvas/lib/report-images";
-import { useReportBusy, useReportLastPrompt } from '@/shared/works/work-context';
+import { useReportBusy, useReportLastPrompt, useWork } from '@/shared/works/work-context';
 import { useSendAfterRender } from '@/shared/chat/use-send-after-render';
 import { ChatTitle } from '@/shared/chat/chat-title';
 import { constraintsFor } from '@/shared/constraints';
@@ -138,6 +138,7 @@ export function ChatPanel({
   const trText = (zhText: string, enText: string) => (uiLang === "zh" ? zhText : enText);
   const resolvedTitle = title || t(uiLang, "workspace.default.title");
   const storageKey = chatStorageKey(workspaceId);
+  const work = useWork();
 
   const [messages, setMessages] = useState<ChatMessage[]>(() => {
     // A deck's steps saved mid-way (the page was refreshed) did not finish.
@@ -278,7 +279,7 @@ const getPptTag = (slideId: string, title: string, kind: "outline" | "slide_imag
     createAssistantUpdater(setMessages, sanitizeAssistantContentForDisplay);
 
   useEffect(() => {
-    if (typeof window !== "undefined") saveChatHistory(storageKey, messages);
+    if (typeof window !== "undefined") saveChatHistory(storageKey, messages, work?.workId);
     onMessagesChange?.(messages);
   }, [messages, storageKey, onMessagesChange]);
 

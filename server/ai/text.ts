@@ -39,6 +39,7 @@ export async function generateTextWithUsage(req: TextRequest): Promise<{ text: s
       model: req.channel.model,
       messages: req.messages,
       stream: false,
+      ...(typeof req.temperature === "number" && { temperature: req.temperature }),
     },
     req.signal,
   );
