@@ -42,6 +42,8 @@ export interface DesignMemoryState {
   enabled: boolean;
   entries: DesignMemoryEntry[];
   observations: DesignMemoryObservation[];
+  /** Bumped when memory is disabled or cleared, so in-flight tasks can tell they are stale. */
+  generation?: number;
 }
 
 const SCOPES: readonly string[] = ["all", "diagram", "cad", "ppt", "canvas"];
@@ -75,7 +77,7 @@ export function useDesignMemoryVersion(): number {
   );
 }
 
-const emptyState = (): DesignMemoryState => ({ enabled: false, entries: [], observations: [] });
+const emptyState = (): DesignMemoryState => ({ enabled: false, entries: [], observations: [], generation: 0 });
 
 function isScope(value: unknown): value is ConstraintScope {
   return typeof value === "string" && SCOPES.includes(value);
@@ -88,6 +90,7 @@ export function loadDesignMemory(): DesignMemoryState {
     const parsed = JSON.parse(raw) as Partial<DesignMemoryState>;
     return {
       enabled: parsed.enabled === true,
+      generation: typeof parsed.generation === "number" ? parsed.generation : 0,
       entries: Array.isArray(parsed.entries) ? parsed.entries.filter((e) => e && isScope(e.scope) && typeof e.text === "string") : [],
       observations: Array.isArray(parsed.observations)
         ? parsed.observations.filter((o) => o && isScope(o.scope) && typeof o.text === "string")
@@ -109,8 +112,15 @@ export function saveDesignMemory(state: DesignMemoryState, announce = true) {
 
 export function setDesignMemoryEnabled(enabled: boolean) {
   const state = loadDesignMemory();
+  if (state.enabled !== enabled) state.generation = (state.generation ?? 0) + 1;
   state.enabled = enabled;
   saveDesignMemory(state);
+}
+
+/** Whether a background task captured at `generation` may still request and write. */
+export function isDesignMemoryTaskCurrent(generation: number): boolean {
+  const state = loadDesignMemory();
+  return state.enabled && (state.generation ?? 0) === generation;
 }
 
 export function updateDesignMemoryEntry(id: string, patch: Partial<Pick<DesignMemoryEntry, "text" | "enabled">>) {
@@ -132,6 +142,7 @@ export function clearDesignMemory() {
   const state = loadDesignMemory();
   state.entries = [];
   state.observations = [];
+  state.generation = (state.generation ?? 0) + 1;
   saveDesignMemory(state);
 }
 
@@ -146,11 +157,24 @@ function parseJsonBlock(raw: string): unknown {
   }
 }
 
+/** Loose comparison for quote checking: punctuation and spacing may drift. */
+function normalizeForQuote(text: string): string {
+  return text.toLowerCase().replace(/[\s，。、；：,.!?！？「」『』（）()【】[\]"'“”‘’·…—-]/g, "");
+}
+
 /**
  * Validate extraction output into observations. The model's own explicit
- * flag is ignored: explicit is decided here from the quoted user words.
+ * flag is ignored: explicit is decided here from the quoted user words,
+ * and only when the quote actually appears in what the user said — a
+ * fabricated quote must not promote a preference on its own.
  */
-export function parseExtraction(raw: string, workId: string, now: number): DesignMemoryObservation[] {
+export function parseExtraction(
+  raw: string,
+  workId: string,
+  now: number,
+  userText = "",
+): DesignMemoryObservation[] {
+  const normalizedUserText = normalizeForQuote(userText);
   const parsed = parseJsonBlock(raw);
   if (!Array.isArray(parsed)) return [];
   const out: DesignMemoryObservation[] = [];
@@ -166,7 +190,10 @@ export function parseExtraction(raw: string, workId: string, now: number): Desig
       scope,
       text: cleanText,
       workId,
-      explicit: EXPLICIT_MARKERS.test(cleanQuote),
+      explicit:
+        EXPLICIT_MARKERS.test(cleanQuote) &&
+        cleanQuote.length > 0 &&
+        normalizedUserText.includes(normalizeForQuote(cleanQuote)),
       quote: cleanQuote,
       createdAt: now,
     });
@@ -174,9 +201,15 @@ export function parseExtraction(raw: string, workId: string, now: number): Desig
   return out;
 }
 
+export interface InvalidatedRef {
+  id?: string;
+  scope?: ConstraintScope;
+  text: string;
+}
+
 export interface ConsolidationResult {
   promoted: { scope: ConstraintScope; text: string }[];
-  invalidated: string[];
+  invalidated: InvalidatedRef[];
   keptObservations: string[];
 }
 
@@ -192,9 +225,27 @@ export function parseConsolidation(raw: string): ConsolidationResult | null {
     : [];
   const strings = (value: unknown) =>
     Array.isArray(value) ? value.filter((v): v is string => typeof v === "string") : [];
+  const invalidated: InvalidatedRef[] = Array.isArray(parsed.invalidated)
+    ? parsed.invalidated.flatMap((v): InvalidatedRef[] => {
+        if (typeof v === "string" && v.trim()) return [{ text: v.trim() }];
+        if (v && typeof v === "object") {
+          const ref = v as Record<string, unknown>;
+          if (typeof ref.text === "string" && ref.text.trim()) {
+            return [
+              {
+                text: ref.text.trim(),
+                ...(typeof ref.id === "string" && ref.id ? { id: ref.id } : {}),
+                ...(isScope(ref.scope) ? { scope: ref.scope } : {}),
+              },
+            ];
+          }
+        }
+        return [];
+      })
+    : [];
   return {
     promoted,
-    invalidated: strings(parsed.invalidated),
+    invalidated,
     keptObservations: strings(parsed.kept_observations),
   };
 }
@@ -227,16 +278,25 @@ export function applyConsolidation(
 ): DesignMemoryState {
   const next: DesignMemoryState = {
     enabled: state.enabled,
+    generation: state.generation ?? 0,
     entries: state.entries.map((e) => ({ ...e, evidence: [...e.evidence] })),
     observations: [...state.observations],
   };
 
-  for (const text of result.invalidated) {
-    for (const entry of next.entries) {
-      if (entry.valid && entry.text === text) {
-        entry.valid = false;
-        entry.invalidAt = now;
-      }
+  for (const ref of result.invalidated) {
+    // Same text can live in several scopes; only the identified entry goes.
+    // A bare text with several matches is ambiguous, so it invalidates none.
+    const matches = next.entries.filter(
+      (entry) =>
+        entry.valid &&
+        entry.text === ref.text &&
+        (!ref.id || entry.id === ref.id) &&
+        (!ref.scope || entry.scope === ref.scope),
+    );
+    const targets = ref.id || ref.scope ? matches : matches.length === 1 ? matches : [];
+    for (const entry of targets) {
+      entry.valid = false;
+      entry.invalidAt = now;
     }
   }
 

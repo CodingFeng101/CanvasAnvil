@@ -4,13 +4,16 @@ import {
   DESIGN_MEMORY_KEY,
   addObservations,
   applyConsolidation,
+  clearDesignMemory,
   designMemoryFor,
   loadDesignMemory,
   parseConsolidation,
   parseExtraction,
   saveDesignMemory,
+  setDesignMemoryEnabled,
   type DesignMemoryState,
 } from "../client/shared/design-memory";
+import { runDesignMemoryExtraction } from "../client/shared/design-memory-runner";
 import { exportSettings } from "../client/app/works/settings-backup";
 
 /**
@@ -48,7 +51,7 @@ afterEach(() => {
 const empty = (): DesignMemoryState => ({ enabled: true, entries: [], observations: [] });
 
 function observe(state: DesignMemoryState, scope: "ppt" | "diagram", text: string, workId: string, quote: string) {
-  return addObservations(state, parseExtraction(JSON.stringify([{ scope, text, quote }]), workId, NOW), NOW);
+  return addObservations(state, parseExtraction(JSON.stringify([{ scope, text, quote }]), workId, NOW, quote), NOW);
 }
 
 test("explicit is decided from the quote, not the model's flag", () => {
@@ -56,12 +59,14 @@ test("explicit is decided from the quote, not the model's flag", () => {
     JSON.stringify([{ scope: "ppt", text: "偏好深色背景", quote: "背景换深色的吧", explicit: true }]),
     "w1",
     NOW,
+    "背景换深色的吧",
   );
   assert.equal(inferred.explicit, false);
   const [explicit] = parseExtraction(
     JSON.stringify([{ scope: "ppt", text: "标题全部中文", quote: "记住，以后标题全部中文" }]),
     "w1",
     NOW,
+    "记住，以后标题全部中文",
   );
   assert.equal(explicit.explicit, true);
 });
@@ -125,7 +130,7 @@ test("conflict invalidates the old entry but keeps its history", () => {
     state,
     {
       promoted: [{ scope: "ppt", text: "PPT偏好浅色背景" }],
-      invalidated: ["PPT偏好深色背景"],
+      invalidated: [{ text: "PPT偏好深色背景" }],
       keptObservations: [],
     },
     NOW + DAY,
@@ -242,4 +247,106 @@ test("the memory key travels with the settings backup", () => {
   const backup = exportSettings(false);
   assert.ok(DESIGN_MEMORY_KEY in backup.values);
   assert.match(backup.values[DESIGN_MEMORY_KEY]!, /"enabled":true/);
+});
+
+test("a fabricated quote cannot make a preference explicit", () => {
+  const [obs] = parseExtraction(
+    JSON.stringify([{ scope: "ppt", text: "偏好蓝色", quote: "以后都用蓝色" }]),
+    "w1",
+    NOW,
+    "做一份毕业答辩 PPT",
+  );
+  assert.equal(obs.explicit, false);
+  const state = applyConsolidation(
+    addObservations(empty(), [obs], NOW),
+    { promoted: [{ scope: "ppt", text: "偏好蓝色" }], invalidated: [], keptObservations: ["偏好蓝色"] },
+    NOW,
+  );
+  assert.equal(state.entries.length, 0); // stays an observation until it repeats
+});
+
+test("invalidation targets one entry, not every scope with the same text", () => {
+  const state = empty();
+  for (const [id, scope] of [["ppt-blue", "ppt"], ["diagram-blue", "diagram"]] as const) {
+    state.entries.push({
+      id, scope, text: "喜欢蓝色", evidence: ["w1"], explicit: true, valid: true,
+      createdAt: NOW, lastUsedAt: NOW, uses: 0, enabled: true,
+    });
+  }
+  const byId = applyConsolidation(
+    state,
+    { promoted: [], invalidated: [{ id: "ppt-blue", scope: "ppt", text: "喜欢蓝色" }], keptObservations: [] },
+    NOW,
+  );
+  assert.equal(byId.entries.find((e) => e.id === "ppt-blue")!.valid, false);
+  assert.equal(byId.entries.find((e) => e.id === "diagram-blue")!.valid, true);
+
+  // Legacy bare-text form is ambiguous across scopes: invalidate neither.
+  const legacy = applyConsolidation(
+    state,
+    { promoted: [], invalidated: [{ text: "喜欢蓝色" }], keptObservations: [] },
+    NOW,
+  );
+  assert.ok(legacy.entries.every((e) => e.valid));
+});
+
+const extractionReply = JSON.stringify([{ scope: "ppt", text: "标题全部中文", quote: "记住以后标题全部中文" }]);
+const consolidationReply = JSON.stringify({
+  promoted: [{ scope: "ppt", text: "标题全部中文" }],
+  invalidated: [],
+  kept_observations: [],
+});
+const rememberMessages = [{ role: "user" as const, content: "记住以后标题全部中文" }];
+
+test("disabling memory mid-extraction stops the consolidation request and any write", async () => {
+  saveDesignMemory({ enabled: true, entries: [], observations: [], generation: 0 });
+  let calls = 0;
+  const generate = async () => {
+    calls += 1;
+    setDesignMemoryEnabled(false);
+    return extractionReply;
+  };
+  const done = await runDesignMemoryExtraction("ppt", "ppt:deck-a", rememberMessages, generate as never);
+  assert.equal(done, false);
+  assert.equal(calls, 1); // no second request after disabling
+  assert.equal(loadDesignMemory().entries.length, 0);
+  assert.equal(loadDesignMemory().observations.length, 0);
+});
+
+test("clearing memory mid-extraction keeps the old task from writing back", async () => {
+  saveDesignMemory({
+    enabled: true,
+    generation: 0,
+    observations: [],
+    entries: [{
+      id: "old", scope: "ppt", text: "标题全部中文", evidence: ["w0"], explicit: true,
+      valid: true, createdAt: NOW, lastUsedAt: NOW, uses: 0, enabled: true,
+    }],
+  });
+  let calls = 0;
+  const generate = async () => {
+    calls += 1;
+    clearDesignMemory();
+    return extractionReply;
+  };
+  const done = await runDesignMemoryExtraction("ppt", "ppt:deck-b", rememberMessages, generate as never);
+  assert.equal(done, false);
+  assert.equal(calls, 1);
+  assert.equal(loadDesignMemory().entries.length, 0);
+  assert.equal(loadDesignMemory().observations.length, 0);
+});
+
+test("disabling during consolidation prevents the final write", async () => {
+  saveDesignMemory({ enabled: true, entries: [], observations: [], generation: 0 });
+  let calls = 0;
+  const generate = async () => {
+    calls += 1;
+    if (calls === 1) return extractionReply;
+    setDesignMemoryEnabled(false);
+    return consolidationReply;
+  };
+  const done = await runDesignMemoryExtraction("ppt", "ppt:deck-c", rememberMessages, generate as never);
+  assert.equal(done, false);
+  assert.equal(calls, 2);
+  assert.equal(loadDesignMemory().entries.length, 0);
 });
