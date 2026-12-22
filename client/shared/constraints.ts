@@ -1,6 +1,7 @@
 import { getPreferences } from "@/shared/preferences";
 import { useSyncExternalStore } from "react";
 import { STORAGE_GLOBAL_CONSTRAINTS_KEY } from "@/shared/chat/global-constraints-dialog";
+import { designMemoryFor } from "@/shared/design-memory";
 
 /**
  * Standing instructions added to every request (Settings → Constraints):
@@ -74,6 +75,9 @@ export function constraintsFor(workspace: Exclude<ConstraintScope, "all">): stri
     .map((scope) => getConstraint(scope))
     .filter((c) => c.enabled && c.text.trim())
     .map((c) => c.text.trim());
+  // Learned design memory goes after the hand-written rules, which win.
+  const memory = designMemoryFor(workspace);
+  if (memory) parts.push(memory);
   // Settings → General → reply language.
   const language = getPreferences().replyLanguage;
   if (language === "zh") parts.push("请始终用简体中文回复。");

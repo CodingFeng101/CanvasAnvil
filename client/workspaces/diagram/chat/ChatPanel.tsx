@@ -5,6 +5,7 @@ import { usePendingPrompt } from "@/shared/pending-prompt"
 import { useSendAfterRender } from "@/shared/chat/use-send-after-render"
 import { ChatTitle } from "@/shared/chat/chat-title"
 import { constraintsFor } from "@/shared/constraints"
+import { scheduleDesignMemory } from "@/shared/design-memory-runner"
 import { CanvasOpenButton, useCanvasPane } from "@/shared/canvas-pane";
 import { useChat } from "@ai-sdk/react"
 import {
@@ -911,6 +912,25 @@ Please fix the XML issues. Ensure cell_id values exist in the current XML and th
         void persist(DIAGRAM_DB_KEYS.messages, value).finally(() => {
             messageSaveInFlightRef.current = false
         })
+        // Design memory rides along with message saves, as in the other
+        // canvases' saveChatHistory. Flatten UIMessage parts to plain turns.
+        const turns = (messagesRef.current as Array<Record<string, unknown>>)
+            .filter((m) => m?.role === "user" || m?.role === "assistant")
+            .map((m) => ({
+                role: m.role as "user" | "assistant",
+                content:
+                    typeof m.content === "string"
+                        ? m.content
+                        : Array.isArray(m.parts)
+                          ? m.parts
+                                .filter((p): p is { type: string; text: string } =>
+                                    !!p && typeof p === "object" && (p as { type?: unknown }).type === "text")
+                                .map((p) => p.text)
+                                .join("\n")
+                          : "",
+            }))
+            .filter((m) => m.content)
+        scheduleDesignMemory("diagram", `diagram:${localStorage.getItem(STORAGE_SESSION_ID_KEY) || "current"}`, turns)
     }, [persist])
     useEffect(() => {
         if (!restored) return

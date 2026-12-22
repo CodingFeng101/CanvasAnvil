@@ -123,7 +123,7 @@ export function ChatPanel({
     return [...loaded, { id: makeId(), role: "assistant", content: note }];
   });
   useEffect(() => {
-    if (arrivedRef.current) saveChatHistory(STORAGE_KEY, messages);
+    if (arrivedRef.current) saveChatHistory(STORAGE_KEY, messages, work?.workId);
     // Once, for the note added on arrival.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -208,7 +208,7 @@ export function ChatPanel({
 
   const persist = (next: CanvasChatMessage[]) => {
     setMessages(next);
-    saveChatHistory(STORAGE_KEY, next);
+    saveChatHistory(STORAGE_KEY, next, work?.workId);
   };
 
   // Once a picture is on the canvas, the empty box suggests editing it by its

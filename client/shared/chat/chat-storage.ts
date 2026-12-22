@@ -101,10 +101,11 @@ export function loadChatHistory(storageKey: string, fallback: ChatMessage[] = []
 }
 
 /** Returns false only when even the harshest limits could not be written. */
-export function saveChatHistory(storageKey: string, messages: ChatMessage[]): boolean {
+export function saveChatHistory(storageKey: string, messages: ChatMessage[], workId?: string): boolean {
     for (const limits of FALLBACK_LIMITS) {
         try {
             localStorage.setItem(storageKey, JSON.stringify(compactForStorage(messages, limits)))
+            scheduleMemoryExtraction(storageKey, messages, workId)
             return true
         } catch {
             // Quota exceeded — try again with a smaller slice.
@@ -112,6 +113,25 @@ export function saveChatHistory(storageKey: string, messages: ChatMessage[]): bo
     }
     console.warn("Failed to persist chat history even at the smallest size")
     return false
+}
+
+/**
+ * Design-memory extraction rides along with chat saves (cad/canvas/ppt share
+ * this path; diagram schedules its own). The storage key suffix is the
+ * canvas: chat_history_v2_<canvas>. The work id distinguishes sources for
+ * the promotion gate (a preference must repeat across two works), so it is
+ * namespaced by canvas; without a shell-provided id the storage key is the
+ * fallback source. Dynamic import keeps the model client out of this
+ * module's graph; the runner itself no-ops while disabled.
+ */
+function scheduleMemoryExtraction(storageKey: string, messages: ChatMessage[], workId?: string) {
+    if (typeof window === "undefined") return
+    const scope = storageKey.slice(CHAT_STORAGE_KEY_PREFIX.length)
+    if (scope !== "cad" && scope !== "canvas" && scope !== "ppt") return
+    const source = workId ? `${scope}:${workId}` : storageKey
+    void import("@/shared/design-memory-runner")
+        .then(({ scheduleDesignMemory }) => scheduleDesignMemory(scope, source, messages))
+        .catch(() => {})
 }
 
 /**

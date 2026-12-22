@@ -173,7 +173,7 @@ export function ChatPanel(props: ChatPanelProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
-    saveChatHistory(chatStorageKey(workspaceId), messages);
+    saveChatHistory(chatStorageKey(workspaceId), messages, work?.workId);
     onMessagesChange?.(messages);
   }, [messages, workspaceId, onMessagesChange]);
   useEffect(() => () => abortRef.current?.abort(), []);
