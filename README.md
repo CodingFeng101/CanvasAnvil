@@ -204,7 +204,7 @@ https://github.com/user-attachments/assets/bbb01650-569e-4823-8a8c-dd71fa8ed582
 
 当前在线访问地址：
 
-- 🔗 CanvasAnvil：[https://canvasanvil.codingfgd.asia](https://canvasanvil.codingfgd.asia)
+- 🔗 CanvasAnvil：[https://canvasanvil.guodonglab.xyz](https://canvasanvil.guodonglab.xyz)
 
 <a id="视频教程"></a>
 
