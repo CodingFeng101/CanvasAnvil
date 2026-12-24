@@ -49,6 +49,16 @@ https://github.com/user-attachments/assets/bbb01650-569e-4823-8a8c-dd71fa8ed582
   </tr>
   <tr>
     <td width="28%" align="center" valign="middle">
+      <a href="https://modelgo.ai/?utm_source=canvasanvil&amp;utm_medium=sponsorship&amp;utm_content=readme&amp;campaign_id=canvasanvil&amp;ad_group_id=readme"><img src="public/examples/readme-previews/sponsors/modelgo.svg" alt="ModelGo" width="180" /></a>
+    </td>
+    <td valign="middle">
+      <strong>ModelGo</strong> 是一站式 AI 模型聚合平台，一个 API Key 即可调用 Claude、GPT、Gemini、DeepSeek 等热门模型和图片、语音、视频最新多模态模型。<br />
+      兼容 OpenAI 和 Anthropic 协议，无缝接入 Claude Code、Codex、Cursor 等工具。服务可用性 99.99%，并提供 7×24 小时技术支持。调用费用逐笔可查，提供可视化看板，支持预算与消费上限管理。<br />
+      🎁<a href="https://modelgo.ai/?utm_source=canvasanvil&amp;utm_medium=sponsorship&amp;utm_content=readme&amp;campaign_id=canvasanvil&amp;ad_group_id=readme">注册即享 5 折 DeepSeek V4.1 Flash 1214最新版，首次充值最高还可享 25 美元奖励。</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="28%" align="center" valign="middle">
       <a href="https://www.infistar.cc/register?aff=CANVASANVIL&amp;ref_source=link"><img src="public/examples/readme-previews/sponsors/infistar.png" alt="CanvasAnvil × Infistar 无限星河 AI 专属注册优惠" width="180" /></a>
     </td>
     <td valign="middle">
@@ -86,16 +96,6 @@ https://github.com/user-attachments/assets/bbb01650-569e-4823-8a8c-dd71fa8ed582
       ⚡ <strong>国内直连，延迟低至14ms</strong><br />
       智能路由，多渠道灵活切换，省钱、省心，接入更便捷！<br />
       <a href="https://a6api.ai/?auth=register&amp;aff=hnke"><strong>通过此链接注册注册每日赠送 1,000万Token</strong></a>
-    </td>
-  </tr>
-  <tr>
-    <td width="28%" align="center" valign="middle">
-      <a href="https://modelgo.ai/?utm_source=canvasanvil&amp;utm_medium=sponsorship&amp;utm_content=readme&amp;campaign_id=canvasanvil&amp;ad_group_id=readme"><img src="public/examples/readme-previews/sponsors/modelgo.svg" alt="ModelGo" width="180" /></a>
-    </td>
-    <td valign="middle">
-      <strong>ModelGo</strong> 是一站式 AI 模型聚合平台，一个 API Key 即可调用 Claude、GPT、Gemini、DeepSeek 等热门模型和图片、语音、视频最新多模态模型。<br />
-      兼容 OpenAI 和 Anthropic 协议，无缝接入 Claude Code、Codex、Cursor 等工具。服务可用性 99.99%，并提供 7×24 小时技术支持。调用费用逐笔可查，提供可视化看板，支持预算与消费上限管理。<br />
-      🎁<a href="https://modelgo.ai/?utm_source=canvasanvil&amp;utm_medium=sponsorship&amp;utm_content=readme&amp;campaign_id=canvasanvil&amp;ad_group_id=readme">注册即享 5 折 DeepSeek V4.1 Flash 1214最新版，首次充值最高还可享 25 美元奖励。</a>
     </td>
   </tr>
 </table>

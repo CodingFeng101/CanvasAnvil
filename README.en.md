@@ -49,6 +49,16 @@ https://github.com/user-attachments/assets/bbb01650-569e-4823-8a8c-dd71fa8ed582
   </tr>
   <tr>
     <td width="28%" align="center" valign="middle">
+      <a href="https://modelgo.ai/?utm_source=canvasanvil&amp;utm_medium=sponsorship&amp;utm_content=readme&amp;campaign_id=canvasanvil&amp;ad_group_id=readme"><img src="public/examples/readme-previews/sponsors/modelgo.svg" alt="ModelGo" width="180" /></a>
+    </td>
+    <td valign="middle">
+      <strong>ModelGo</strong> is an all-in-one AI model aggregation platform. With a single API key, you can access popular models like Claude, GPT, Gemini, and DeepSeek, along with the latest multimodal models for image, audio, and video generation.<br />
+      Fully compatible with both OpenAI and Anthropic APIs, ModelGo integrates seamlessly with tools like Claude Code, Codex, and Cursor. It offers 99.99% uptime and 24/7 technical support. Track costs for every API call, monitor usage through visual dashboards, and manage budgets and spending limits.<br />
+      🎁 <a href="https://modelgo.ai/?utm_source=canvasanvil&amp;utm_medium=sponsorship&amp;utm_content=readme&amp;campaign_id=canvasanvil&amp;ad_group_id=readme">Sign up to get 50% off the latest DeepSeek V4.1 Flash 1214 model, plus up to $25 in bonus credits on your first top-up!</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="28%" align="center" valign="middle">
       <a href="https://www.infistar.cc/register?aff=CANVASANVIL&amp;ref_source=link"><img src="public/examples/readme-previews/sponsors/infistar.png" alt="CanvasAnvil × Infistar AI sign-up offer" width="180" /></a>
     </td>
     <td valign="middle">
@@ -86,16 +96,6 @@ https://github.com/user-attachments/assets/bbb01650-569e-4823-8a8c-dd71fa8ed582
       ⚡ <strong>Direct connections in China with latency as low as 14 ms</strong><br />
       Smart routing lets you switch between providers to cut costs and simplify integration.<br />
       <a href="https://a6api.ai/?auth=register&amp;aff=hnke"><strong>Sign up through this link to get 10 million free tokens every day.</strong></a>
-    </td>
-  </tr>
-  <tr>
-    <td width="28%" align="center" valign="middle">
-      <a href="https://modelgo.ai/?utm_source=canvasanvil&amp;utm_medium=sponsorship&amp;utm_content=readme&amp;campaign_id=canvasanvil&amp;ad_group_id=readme"><img src="public/examples/readme-previews/sponsors/modelgo.svg" alt="ModelGo" width="180" /></a>
-    </td>
-    <td valign="middle">
-      <strong>ModelGo</strong> is an all-in-one AI model aggregation platform. With a single API key, you can access popular models like Claude, GPT, Gemini, and DeepSeek, along with the latest multimodal models for image, audio, and video generation.<br />
-      Fully compatible with both OpenAI and Anthropic APIs, ModelGo integrates seamlessly with tools like Claude Code, Codex, and Cursor. It offers 99.99% uptime and 24/7 technical support. Track costs for every API call, monitor usage through visual dashboards, and manage budgets and spending limits.<br />
-      🎁 <a href="https://modelgo.ai/?utm_source=canvasanvil&amp;utm_medium=sponsorship&amp;utm_content=readme&amp;campaign_id=canvasanvil&amp;ad_group_id=readme">Sign up to get 50% off the latest DeepSeek V4.1 Flash 1214 model, plus up to $25 in bonus credits on your first top-up!</a>
     </td>
   </tr>
 </table>

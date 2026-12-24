@@ -110,10 +110,10 @@ const MINERU_LINK = "https://mineru.net/";
 const CUSTOM_PROVIDER = { id: "custom", name: "Custom", zh: "自定义", baseUrl: "", link: "https://platform.openai.com/api-keys" };
 const MODEL_PROVIDERS = [
   { id: "dmxapi", name: "DMXAPI", zh: "DMXAPI", baseUrl: "https://dmxapi.cn/v1", link: "https://dmxapi.cn/" },
+  { id: "modelgo", name: "ModelGo", zh: "ModelGo", baseUrl: "https://api.modelgo.ai/v1", link: "https://modelgo.ai/?utm_source=canvasanvil&utm_medium=sponsorship&utm_content=website&campaign_id=canvasanvil&ad_group_id=website" },
   { id: "infistar", name: "Infistar", zh: "无限星河", baseUrl: "https://infistar.cc/v1", link: "https://www.infistar.cc/register?aff=CANVASANVIL&ref_source=link" },
   { id: "88api", name: "88API", zh: "88API", baseUrl: "https://api.88api.net/v1", link: "https://88api.net/sign-up?aff=BRxp" },
   { id: "a6api", name: "A6API", zh: "A6API", baseUrl: "https://a6api666.top/v1", link: "https://a6api.ai/?auth=register&aff=hnke" },
-  { id: "modelgo", name: "ModelGo", zh: "ModelGo", baseUrl: "https://api.modelgo.ai/v1", link: "https://modelgo.ai/?utm_source=canvasanvil&utm_medium=sponsorship&utm_content=website&campaign_id=canvasanvil&ad_group_id=website" },
   CUSTOM_PROVIDER,
 ];
 
