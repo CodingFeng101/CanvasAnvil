@@ -113,6 +113,7 @@ const MODEL_PROVIDERS = [
   { id: "infistar", name: "Infistar", zh: "无限星河", baseUrl: "https://infistar.cc/v1", link: "https://www.infistar.cc/register?aff=CANVASANVIL&ref_source=link" },
   { id: "88api", name: "88API", zh: "88API", baseUrl: "https://api.88api.net/v1", link: "https://88api.net/sign-up?aff=BRxp" },
   { id: "a6api", name: "A6API", zh: "A6API", baseUrl: "https://a6api666.top/v1", link: "https://a6api.ai/?auth=register&aff=hnke" },
+  { id: "modelgo", name: "ModelGo", zh: "ModelGo", baseUrl: "https://api.modelgo.ai/v1", link: "https://modelgo.ai/?utm_source=canvasanvil&utm_medium=sponsorship&utm_content=website&campaign_id=canvasanvil&ad_group_id=website" },
   CUSTOM_PROVIDER,
 ];
 
@@ -744,7 +745,7 @@ function SettingsPanel({ initial, focus, onClose }: { initial: SectionId; focus?
             </a>
           </div>
         ),
-        keywords: `endpoint url provider 推荐供应商 DMXAPI Infistar 无限星河 88API A6API ${name}`,
+        keywords: `endpoint url provider 推荐供应商 DMXAPI Infistar 无限星河 88API A6API ModelGo ${name}`,
       },
       ...(provider.id === "custom" ? [{
         section: "models" as const,
