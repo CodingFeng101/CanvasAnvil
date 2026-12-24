@@ -7,6 +7,7 @@ import type {
 } from "@excalidraw/excalidraw/element/types";
 import type { ImageQuality, ImageSize } from "@/ai/client";
 import { generateImage, generateVisionChatMessage } from "@/ai/client";
+import { constraintsFor } from "@/shared/constraints";
 import type { UiLanguage } from "@/shared/i18n";
 import {
   elementBounds,
@@ -249,13 +250,14 @@ async function describeAnnotationInWords(
   annotationTexts: string[],
   instruction: string,
   uiLang: UiLanguage,
+  constraints: string,
 ): Promise<string | null> {
   const trimmed = instruction.trim();
   // The clean original goes along with the marked-up one: on the composite
   // alone the markup sits on top of the very text it is about, and the model
   // has nothing exact to quote -- it wrote "change the title to four
   // characters" where the edit needed the title's actual words.
-  const systemPrompt =
+  const baseSystemPrompt =
     uiLang === "zh"
       ? [
           "你负责把图片上的手绘标注（箭头、圆圈、文字等）翻译成一句清晰具体的修改指令，供另一个图像编辑模型执行。",
@@ -271,6 +273,8 @@ async function describeAnnotationInWords(
           "For any text change, quote the exact current text and the exact full new text, e.g.: change the top title \"RAG Flow\" to \"Retrieval-Augmented Flow\". Follow what the markup asks literally; do not improvise or reword anything else.",
           "Output only that instruction: no explanation or prefix.",
         ].join("\n");
+
+  const systemPrompt = constraints ? `${baseSystemPrompt}\n\n${constraints}` : baseSystemPrompt;
 
   const userPrompt = [
     uiLang === "zh"
@@ -388,16 +392,18 @@ export async function runAnnotatedEdit(
   const resolved = await resolveAnnotatedEdit(api, uiLang);
   if (!resolved.ok) return { ok: false, error: resolved.error };
   const { imageElement, originalDataUrl, annotationElements, annotatedDataUrl, hasAnnotation } = resolved.resolved;
+  const constraints = constraintsFor("canvas");
 
   const annotationTexts = annotationTextsOf(annotationElements);
   if (hasAnnotation) options?.onStage?.({ step: "reading" });
   const describedChange = hasAnnotation
-    ? await describeAnnotationInWords(originalDataUrl, annotatedDataUrl, annotationTexts, instruction, uiLang)
+    ? await describeAnnotationInWords(originalDataUrl, annotatedDataUrl, annotationTexts, instruction, uiLang, constraints)
     : null;
   if (hasAnnotation) options?.onStage?.({ step: "drawing", understood: describedChange });
-  const prompt = describedChange
+  const basePrompt = describedChange
     ? buildDescribedEditPrompt(uiLang, describedChange)
     : buildPrompt(uiLang, instruction, hasAnnotation, annotationTexts);
+  const prompt = constraints ? `${basePrompt}\n\n${constraints}` : basePrompt;
   // The source image may be the very first version of its picture and not
   // carry a lineage yet -- it gets tagged retroactively so it joins the
   // history alongside the version this edit is about to create.
